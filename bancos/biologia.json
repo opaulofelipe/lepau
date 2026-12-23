@@ -1,0 +1,770 @@
+[
+  {
+    "id": "bio-001",
+    "tema": "Citologia",
+    "pergunta": "Uma célula muscular precisa de muito ATP para se contrair. Qual organela produz a maior parte desse ATP na presença de oxigênio?",
+    "resposta": "Mitocôndria",
+    "alternativas": [
+      "Lisossomo",
+      "Centríolo",
+      "Complexo de Golgi"
+    ],
+    "explicacao": "Na respiração aeróbica, a cadeia respiratória e a ATP sintase atuam na membrana interna da mitocôndria."
+  },
+  {
+    "id": "bio-002",
+    "tema": "Citologia",
+    "pergunta": "Em que estrutura a célula lê as instruções do RNA mensageiro e une aminoácidos?",
+    "resposta": "Ribossomo",
+    "alternativas": [
+      "Núcleo",
+      "Vacúolo",
+      "Peroxissomo"
+    ],
+    "explicacao": "O ribossomo percorre o RNA mensageiro e monta a cadeia de aminoácidos que dará origem à proteína."
+  },
+  {
+    "id": "bio-003",
+    "tema": "Citologia",
+    "pergunta": "Por que uma folha de alface murcha quando fica muito tempo em contato com sal?",
+    "resposta": "As células perdem água por osmose",
+    "alternativas": [
+      "O sal dissolve a parede celular",
+      "As células acumulam água",
+      "A clorofila vira amido"
+    ],
+    "explicacao": "O meio externo mais concentrado favorece a saída de água. Cai a pressão que mantinha as células firmes."
+  },
+  {
+    "id": "bio-004",
+    "tema": "Citologia",
+    "pergunta": "Uma hemácia humana madura se diferencia da maioria das outras células do corpo porque perdeu qual estrutura?",
+    "resposta": "Núcleo",
+    "alternativas": [
+      "Membrana plasmática",
+      "Citoplasma",
+      "Citoesqueleto"
+    ],
+    "explicacao": "A hemácia perde o núcleo durante a maturação e ganha espaço para a hemoglobina."
+  },
+  {
+    "id": "bio-005",
+    "tema": "Citologia",
+    "pergunta": "Que estrutura de uma célula vegetal contém os pigmentos que captam luz para a fotossíntese?",
+    "resposta": "Cloroplasto",
+    "alternativas": [
+      "Núcleo",
+      "Ribossomo",
+      "Centríolo"
+    ],
+    "explicacao": "A clorofila está nas membranas dos tilacoides, no interior dos cloroplastos."
+  },
+  {
+    "id": "bio-006",
+    "tema": "Citologia",
+    "pergunta": "Qual estrutura controla diretamente o que entra e o que sai de uma célula animal?",
+    "resposta": "Membrana plasmática",
+    "alternativas": [
+      "Parede de celulose",
+      "Nucléolo",
+      "Cromossomo"
+    ],
+    "explicacao": "A membrana combina uma dupla camada de lipídios com proteínas que selecionam as substâncias transportadas."
+  },
+  {
+    "id": "bio-007",
+    "tema": "Citologia",
+    "pergunta": "Qual organela contém enzimas que decompõem partes desgastadas da célula animal?",
+    "resposta": "Lisossomo",
+    "alternativas": [
+      "Centríolo",
+      "Ribossomo",
+      "Nucléolo"
+    ],
+    "explicacao": "O meio ácido do lisossomo favorece enzimas que digerem materiais e permitem reciclar seus componentes."
+  },
+  {
+    "id": "bio-008",
+    "tema": "Citologia",
+    "pergunta": "Ao cicatrizar um corte, qual divisão celular repõe as células da pele mantendo o número de cromossomos?",
+    "resposta": "Mitose",
+    "alternativas": [
+      "Meiose",
+      "Fecundação",
+      "Brotamento"
+    ],
+    "explicacao": "Na mitose, as cópias dos cromossomos são distribuídas entre os dois núcleos novos."
+  },
+  {
+    "id": "bio-009",
+    "tema": "Genética",
+    "pergunta": "Um indivíduo recebe o alelo A de um dos pais e o alelo a do outro. Como ele é classificado para esse gene?",
+    "resposta": "Heterozigoto",
+    "alternativas": [
+      "Homozigoto dominante",
+      "Homozigoto recessivo",
+      "Haploide"
+    ],
+    "explicacao": "O par Aa contém duas versões diferentes do mesmo gene."
+  },
+  {
+    "id": "bio-010",
+    "tema": "Genética",
+    "pergunta": "No DNA de fita dupla, qual base se liga à adenina?",
+    "resposta": "Timina",
+    "alternativas": [
+      "Guanina",
+      "Citosina",
+      "Uracila"
+    ],
+    "explicacao": "No DNA, adenina forma par com timina. No RNA, a uracila ocupa o lugar da timina."
+  },
+  {
+    "id": "bio-011",
+    "tema": "Genética",
+    "pergunta": "Quantos cromossomos há normalmente em um espermatozoide humano?",
+    "resposta": "23",
+    "alternativas": [
+      "46",
+      "22",
+      "92"
+    ],
+    "explicacao": "A meiose reduz o conjunto de 46 cromossomos à metade. A fecundação reúne dois conjuntos de 23."
+  },
+  {
+    "id": "bio-012",
+    "tema": "Genética",
+    "pergunta": "No cruzamento Aa × Aa, qual a chance de um descendente herdar aa, segundo a genética mendeliana simples?",
+    "resposta": "25%",
+    "alternativas": [
+      "50%",
+      "75%",
+      "100%"
+    ],
+    "explicacao": "Cada genitor transmite a com probabilidade de metade. A chance conjunta é de um quarto."
+  },
+  {
+    "id": "bio-013",
+    "tema": "Genética",
+    "pergunta": "Uma pessoa de sangue AB expressa os antígenos A e B nas hemácias. Que relação existe entre esses alelos?",
+    "resposta": "Codominância",
+    "alternativas": [
+      "Dominância completa",
+      "Herança mitocondrial",
+      "Ligação ao sexo"
+    ],
+    "explicacao": "Os dois alelos se manifestam no mesmo indivíduo, e ambos os antígenos são produzidos."
+  },
+  {
+    "id": "bio-014",
+    "tema": "Genética",
+    "pergunta": "Qual molécula leva do núcleo até os ribossomos a informação para produzir uma proteína?",
+    "resposta": "RNA mensageiro",
+    "alternativas": [
+      "RNA transportador",
+      "Glicogênio",
+      "Colágeno"
+    ],
+    "explicacao": "O RNA mensageiro traz a sequência que será lida. O transportador entrega aminoácidos aos ribossomos."
+  },
+  {
+    "id": "bio-015",
+    "tema": "Genética",
+    "pergunta": "Gêmeos idênticos se originam, em geral, de qual evento?",
+    "resposta": "Separação de um embrião inicial",
+    "alternativas": [
+      "Fecundação de dois óvulos",
+      "Fusão de dois embriões",
+      "Duplicação de um óvulo sem fecundação"
+    ],
+    "explicacao": "Um único zigoto dá origem a dois embriões. Por isso, são chamados de monozigóticos."
+  },
+  {
+    "id": "bio-016",
+    "tema": "Genética",
+    "pergunta": "O que é o fenótipo de um organismo?",
+    "resposta": "O conjunto de características observáveis",
+    "alternativas": [
+      "Apenas os alelos recessivos",
+      "A sequência completa do DNA",
+      "O número de cromossomos"
+    ],
+    "explicacao": "O fenótipo resulta da expressão dos genes em interação com o ambiente e inclui características físicas e fisiológicas."
+  },
+  {
+    "id": "bio-017",
+    "tema": "Corpo humano",
+    "pergunta": "Qual vaso leva o sangue do ventrículo direito em direção aos pulmões?",
+    "resposta": "Artéria pulmonar",
+    "alternativas": [
+      "Aorta",
+      "Veia pulmonar",
+      "Veia cava superior"
+    ],
+    "explicacao": "O sangue sai pelo tronco pulmonar, que se divide nas artérias pulmonares e conduz o sangue aos pulmões."
+  },
+  {
+    "id": "bio-018",
+    "tema": "Corpo humano",
+    "pergunta": "Em que parte do pulmão ocorre a maior parte da troca de gases com o sangue?",
+    "resposta": "Alvéolos",
+    "alternativas": [
+      "Brônquios",
+      "Traqueia",
+      "Pleura"
+    ],
+    "explicacao": "Os alvéolos têm paredes muito finas e são cercados por capilares, o que facilita a difusão de gases."
+  },
+  {
+    "id": "bio-019",
+    "tema": "Corpo humano",
+    "pergunta": "Qual órgão produz a bile que ajuda a dispersar as gorduras dos alimentos?",
+    "resposta": "Fígado",
+    "alternativas": [
+      "Vesícula biliar",
+      "Estômago",
+      "Baço"
+    ],
+    "explicacao": "O fígado produz a bile. A vesícula a armazena e a concentra antes da liberação no intestino."
+  },
+  {
+    "id": "bio-020",
+    "tema": "Corpo humano",
+    "pergunta": "Qual estrutura muda de curvatura para focalizar objetos próximos ou distantes?",
+    "resposta": "Cristalino",
+    "alternativas": [
+      "Retina",
+      "Íris",
+      "Nervo óptico"
+    ],
+    "explicacao": "Os músculos ciliares alteram a tensão sobre o cristalino, ajustando o foco da imagem na retina."
+  },
+  {
+    "id": "bio-021",
+    "tema": "Corpo humano",
+    "pergunta": "Qual parte do encéfalo é especialmente importante para o equilíbrio e a precisão dos movimentos?",
+    "resposta": "Cerebelo",
+    "alternativas": [
+      "Hipotálamo",
+      "Hipocampo",
+      "Tálamo"
+    ],
+    "explicacao": "O cerebelo compara informações sensoriais com o movimento planejado e ajuda a corrigir desvios."
+  },
+  {
+    "id": "bio-022",
+    "tema": "Corpo humano",
+    "pergunta": "Qual componente do sangue se acumula na lesão de um vaso para formar o tampão inicial?",
+    "resposta": "Plaquetas",
+    "alternativas": [
+      "Hemácias",
+      "Linfócitos",
+      "Monócitos"
+    ],
+    "explicacao": "As plaquetas aderem ao local lesado e se agregam. A rede de fibrina estabiliza esse tampão."
+  },
+  {
+    "id": "bio-023",
+    "tema": "Corpo humano",
+    "pergunta": "Que músculo desce ao se contrair durante a inspiração tranquila?",
+    "resposta": "Diafragma",
+    "alternativas": [
+      "Bíceps",
+      "Trapézio",
+      "Reto abdominal"
+    ],
+    "explicacao": "Ao descer, o diafragma amplia a cavidade torácica e favorece a entrada de ar nos pulmões."
+  },
+  {
+    "id": "bio-024",
+    "tema": "Corpo humano",
+    "pergunta": "Em que órgão fica o néfron, unidade que participa da formação da urina?",
+    "resposta": "Rim",
+    "alternativas": [
+      "Bexiga",
+      "Fígado",
+      "Ureter"
+    ],
+    "explicacao": "O néfron filtra parte do plasma e ajusta a composição do líquido por reabsorção e secreção."
+  },
+  {
+    "id": "bio-025",
+    "tema": "Botânica",
+    "pergunta": "Qual tecido vegetal transporta água e sais minerais das raízes até as folhas?",
+    "resposta": "Xilema",
+    "alternativas": [
+      "Floema",
+      "Epiderme",
+      "Súber"
+    ],
+    "explicacao": "Os vasos do xilema conduzem a seiva bruta. A transpiração nas folhas ajuda a puxar a coluna de água."
+  },
+  {
+    "id": "bio-026",
+    "tema": "Botânica",
+    "pergunta": "Em uma flor, qual estrutura geralmente se transforma em fruto após a fecundação?",
+    "resposta": "Ovário",
+    "alternativas": [
+      "Antera",
+      "Pétala",
+      "Sépala"
+    ],
+    "explicacao": "O ovário se desenvolve e forma o fruto. Os óvulos fecundados dão origem às sementes."
+  },
+  {
+    "id": "bio-027",
+    "tema": "Botânica",
+    "pergunta": "Que estruturas se abrem e se fecham na superfície das folhas, regulando as trocas gasosas?",
+    "resposta": "Estômatos",
+    "alternativas": [
+      "Rizoides",
+      "Espinhos",
+      "Cotilédones"
+    ],
+    "explicacao": "Células-guarda alteram a abertura dos estômatos, regulando a entrada de gás carbônico e a perda de água."
+  },
+  {
+    "id": "bio-028",
+    "tema": "Botânica",
+    "pergunta": "A parte comestível da batata-inglesa é que tipo de órgão vegetal?",
+    "resposta": "Caule subterrâneo",
+    "alternativas": [
+      "Raiz principal",
+      "Fruto seco",
+      "Folha modificada"
+    ],
+    "explicacao": "A batata é um tubérculo. Seus olhos são gemas capazes de originar novos brotos."
+  },
+  {
+    "id": "bio-029",
+    "tema": "Botânica",
+    "pergunta": "Qual destas plantas produz sementes, mas não forma frutos?",
+    "resposta": "Pinheiro",
+    "alternativas": [
+      "Mangueira",
+      "Samambaia",
+      "Musgo"
+    ],
+    "explicacao": "O pinheiro é uma gimnosperma. Suas sementes se desenvolvem sem um ovário que as envolva."
+  },
+  {
+    "id": "bio-030",
+    "tema": "Botânica",
+    "pergunta": "O oxigênio liberado na fotossíntese das plantas vem diretamente de qual molécula?",
+    "resposta": "Água",
+    "alternativas": [
+      "Gás carbônico",
+      "Glicose",
+      "Clorofila"
+    ],
+    "explicacao": "A energia da luz permite separar moléculas de água. Desse processo vêm elétrons, prótons e oxigênio."
+  },
+  {
+    "id": "bio-031",
+    "tema": "Botânica",
+    "pergunta": "Um caule cresce em direção à janela iluminada. Como se chama essa resposta?",
+    "resposta": "Fototropismo positivo",
+    "alternativas": [
+      "Geotropismo positivo",
+      "Hidrotropismo",
+      "Tigmotropismo"
+    ],
+    "explicacao": "O alongamento desigual das células dos dois lados do caule provoca a curvatura em direção à luz."
+  },
+  {
+    "id": "bio-032",
+    "tema": "Botânica",
+    "pergunta": "Que grupo inclui plantas vasculares que produzem esporos, como as samambaias, sem formar sementes?",
+    "resposta": "Pteridófitas",
+    "alternativas": [
+      "Briófitas",
+      "Gimnospermas",
+      "Angiospermas"
+    ],
+    "explicacao": "As samambaias têm vasos condutores e se reproduzem por um ciclo que inclui a formação de esporos."
+  },
+  {
+    "id": "bio-033",
+    "tema": "Zoologia",
+    "pergunta": "Qual destes mamíferos põe ovos?",
+    "resposta": "Ornitorrinco",
+    "alternativas": [
+      "Tatu",
+      "Tamanduá",
+      "Bicho-preguiça"
+    ],
+    "explicacao": "O ornitorrinco pertence aos monotremados, mamíferos que põem ovos e alimentam os filhotes com leite."
+  },
+  {
+    "id": "bio-034",
+    "tema": "Zoologia",
+    "pergunta": "Qual destes animais tem esqueleto formado predominantemente por cartilagem?",
+    "resposta": "Tubarão",
+    "alternativas": [
+      "Sardinha",
+      "Cavalo-marinho",
+      "Atum"
+    ],
+    "explicacao": "Tubarões e raias são peixes cartilaginosos. Os outros três são peixes ósseos."
+  },
+  {
+    "id": "bio-035",
+    "tema": "Zoologia",
+    "pergunta": "Quantos pares de pernas tem uma aranha adulta?",
+    "resposta": "Quatro",
+    "alternativas": [
+      "Três",
+      "Cinco",
+      "Seis"
+    ],
+    "explicacao": "Aranhas são aracnídeos e têm oito pernas. Os insetos têm seis."
+  },
+  {
+    "id": "bio-036",
+    "tema": "Zoologia",
+    "pergunta": "Qual destes animais pertence ao mesmo filo das lesmas e dos caracóis?",
+    "resposta": "Polvo",
+    "alternativas": [
+      "Água-viva",
+      "Estrela-do-mar",
+      "Caranguejo"
+    ],
+    "explicacao": "Todos são moluscos. O polvo é um cefalópode, enquanto caracóis e lesmas são gastrópodes."
+  },
+  {
+    "id": "bio-037",
+    "tema": "Zoologia",
+    "pergunta": "Por que uma baleia precisa subir à superfície mesmo vivendo no mar?",
+    "resposta": "Respira por pulmões",
+    "alternativas": [
+      "Absorve oxigênio pelas escamas",
+      "Usa brânquias apenas fora d’água",
+      "Precisa de luz para digerir"
+    ],
+    "explicacao": "As baleias inspiram ar pelos espiráculos no alto da cabeça e prendem a respiração durante o mergulho."
+  },
+  {
+    "id": "bio-038",
+    "tema": "Zoologia",
+    "pergunta": "Que fase da vida de uma borboleta fica entre a lagarta e o adulto?",
+    "resposta": "Pupa",
+    "alternativas": [
+      "Ninfa",
+      "Embrião",
+      "Ovo"
+    ],
+    "explicacao": "Durante a fase de pupa, dentro da crisálida, o corpo passa pelas transformações que dão origem ao adulto."
+  },
+  {
+    "id": "bio-039",
+    "tema": "Zoologia",
+    "pergunta": "Que estrutura ajuda muitos peixes ósseos a controlar a profundidade sem nadar o tempo todo?",
+    "resposta": "Bexiga natatória",
+    "alternativas": [
+      "Linha lateral",
+      "Nadadeira caudal",
+      "Opérculo"
+    ],
+    "explicacao": "Ao ajustar o volume de gás na bexiga natatória, o peixe altera sua flutuabilidade."
+  },
+  {
+    "id": "bio-040",
+    "tema": "Zoologia",
+    "pergunta": "Qual destes grupos possui animais com células urticantes chamadas cnidócitos?",
+    "resposta": "Águas-vivas e corais",
+    "alternativas": [
+      "Esponjas e cracas",
+      "Lulas e ostras",
+      "Estrelas-do-mar e ouriços"
+    ],
+    "explicacao": "Os cnidócitos disparam estruturas usadas na defesa e na captura de alimento pelos cnidários."
+  },
+  {
+    "id": "bio-041",
+    "tema": "Ecologia",
+    "pergunta": "Em uma cadeia com capim, gafanhoto, sapo e cobra, quem é o consumidor primário?",
+    "resposta": "Gafanhoto",
+    "alternativas": [
+      "Capim",
+      "Sapo",
+      "Cobra"
+    ],
+    "explicacao": "O gafanhoto come diretamente o produtor, que é o capim. O sapo ocupa o nível de consumidor secundário."
+  },
+  {
+    "id": "bio-042",
+    "tema": "Ecologia",
+    "pergunta": "Quando uma abelha obtém néctar e a planta é polinizada, que relação ocorre entre as duas?",
+    "resposta": "Mutualismo",
+    "alternativas": [
+      "Parasitismo",
+      "Competição",
+      "Amensalismo"
+    ],
+    "explicacao": "A abelha obtém alimento e a planta ganha transporte de pólen. As duas espécies se beneficiam."
+  },
+  {
+    "id": "bio-043",
+    "tema": "Ecologia",
+    "pergunta": "O conjunto de todos os indivíduos da mesma espécie que vivem numa área em certo período forma uma…",
+    "resposta": "População",
+    "alternativas": [
+      "Comunidade",
+      "Biosfera",
+      "Cadeia alimentar"
+    ],
+    "explicacao": "Uma comunidade reúne várias populações de espécies diferentes que convivem na mesma área."
+  },
+  {
+    "id": "bio-044",
+    "tema": "Ecologia",
+    "pergunta": "Por que uma cadeia alimentar costuma sustentar menos predadores de topo que herbívoros?",
+    "resposta": "Menos energia chega aos níveis superiores",
+    "alternativas": [
+      "Predadores nunca se reproduzem em grupo",
+      "Plantas consomem todos os minerais",
+      "A energia aumenta a cada transferência"
+    ],
+    "explicacao": "Cada organismo usa parte da energia no metabolismo. Só uma fração fica disponível para o nível seguinte."
+  },
+  {
+    "id": "bio-045",
+    "tema": "Ecologia",
+    "pergunta": "Num lago, o excesso de nutrientes causa proliferação de algas e pode reduzir o oxigênio da água. Qual é o processo?",
+    "resposta": "Eutrofização",
+    "alternativas": [
+      "Sucessão primária",
+      "Desertificação",
+      "Magnificação trófica"
+    ],
+    "explicacao": "A decomposição de grande quantidade de matéria orgânica aumenta o consumo de oxigênio por microrganismos."
+  },
+  {
+    "id": "bio-046",
+    "tema": "Ecologia",
+    "pergunta": "Em que bioma brasileiro predominam plantas adaptadas à seca prolongada do semiárido nordestino?",
+    "resposta": "Caatinga",
+    "alternativas": [
+      "Pampa",
+      "Pantanal",
+      "Mata Atlântica"
+    ],
+    "explicacao": "Muitas plantas da Caatinga perdem as folhas na estação seca ou armazenam água nos caules."
+  },
+  {
+    "id": "bio-047",
+    "tema": "Ecologia",
+    "pergunta": "Após uma erupção, uma ilha de lava recém-formada começa a ser colonizada. Que processo se inicia ali?",
+    "resposta": "Sucessão primária",
+    "alternativas": [
+      "Sucessão secundária",
+      "Migração sazonal",
+      "Extinção em massa"
+    ],
+    "explicacao": "Na sucessão primária, os organismos começam a ocupar uma superfície sem solo previamente desenvolvido."
+  },
+  {
+    "id": "bio-048",
+    "tema": "Ecologia",
+    "pergunta": "O que melhor descreve o nicho ecológico de uma espécie?",
+    "resposta": "Como vive e utiliza os recursos",
+    "alternativas": [
+      "Somente o lugar onde vive",
+      "Seu nome científico",
+      "A quantidade de indivíduos"
+    ],
+    "explicacao": "O hábitat indica onde a espécie vive. O nicho inclui condições, recursos utilizados e interações com outros seres."
+  },
+  {
+    "id": "bio-049",
+    "tema": "Evolução",
+    "pergunta": "As asas de uma ave e de um inseto têm função semelhante, mas surgiram de forma independente. Como são classificadas quanto ao voo?",
+    "resposta": "Análogas",
+    "alternativas": [
+      "Homólogas",
+      "Vestigiais",
+      "Atávicas"
+    ],
+    "explicacao": "A evolução convergente pode favorecer soluções semelhantes em linhagens de origens diferentes."
+  },
+  {
+    "id": "bio-050",
+    "tema": "Evolução",
+    "pergunta": "A nadadeira de uma baleia e o braço humano têm ossos correspondentes herdados de um ancestral comum. São estruturas…",
+    "resposta": "Homólogas",
+    "alternativas": [
+      "Análogas por convergência",
+      "Sem parentesco evolutivo",
+      "Necessariamente vestigiais"
+    ],
+    "explicacao": "O plano básico dos ossos foi conservado, embora os membros tenham se adaptado a funções diferentes."
+  },
+  {
+    "id": "bio-051",
+    "tema": "Evolução",
+    "pergunta": "Qual processo altera, por acaso, a frequência de alelos e costuma ter efeito maior em populações pequenas?",
+    "resposta": "Deriva genética",
+    "alternativas": [
+      "Seleção sexual",
+      "Fotossíntese",
+      "Sucessão ecológica"
+    ],
+    "explicacao": "Em grupos pequenos, o acaso pode fazer uma variante desaparecer ou se tornar frequente em poucas gerações."
+  },
+  {
+    "id": "bio-052",
+    "tema": "Evolução",
+    "pergunta": "Quando poucos indivíduos colonizam uma ilha, levam apenas parte da diversidade genética original. Qual o nome desse fenômeno?",
+    "resposta": "Efeito fundador",
+    "alternativas": [
+      "Seleção artificial",
+      "Mimetismo",
+      "Coevolução"
+    ],
+    "explicacao": "Os colonizadores são uma pequena amostra genética. A nova população pode ter frequências de alelos muito diferentes das originais."
+  },
+  {
+    "id": "bio-053",
+    "tema": "Evolução",
+    "pergunta": "Duas populações antes conectadas ficam separadas pela formação de um rio. Se originarem espécies distintas, que processo ocorreu?",
+    "resposta": "Especiação alopátrica",
+    "alternativas": [
+      "Especiação simpátrica",
+      "Domesticação",
+      "Clonagem"
+    ],
+    "explicacao": "A barreira geográfica reduz o fluxo de genes e pode favorecer a divergência até surgir isolamento reprodutivo."
+  },
+  {
+    "id": "bio-054",
+    "tema": "Evolução",
+    "pergunta": "Quando pessoas escolhem por gerações quais cães vão se reproduzir com base em certas características, o que praticam?",
+    "resposta": "Seleção artificial",
+    "alternativas": [
+      "Deriva continental",
+      "Seleção estabilizadora natural",
+      "Sucessão secundária"
+    ],
+    "explicacao": "A escolha humana altera quais indivíduos deixam descendentes e torna certas características mais comuns."
+  },
+  {
+    "id": "bio-055",
+    "tema": "Evolução",
+    "pergunta": "Qual processo introduz novos alelos em uma população por meio de indivíduos que chegam e se reproduzem?",
+    "resposta": "Fluxo gênico",
+    "alternativas": [
+      "Isolamento geográfico",
+      "Extinção local",
+      "Fragmentação do hábitat"
+    ],
+    "explicacao": "A migração seguida de reprodução transfere variantes genéticas entre populações."
+  },
+  {
+    "id": "bio-056",
+    "tema": "Evolução",
+    "pergunta": "Em uma árvore evolutiva, o que representa o ponto em que uma linhagem se divide em duas?",
+    "resposta": "Um ancestral comum",
+    "alternativas": [
+      "O fim de toda a linhagem",
+      "Uma espécie mais avançada",
+      "Uma mutação sempre prejudicial"
+    ],
+    "explicacao": "O nó representa a linhagem ancestral compartilhada pelos ramos que surgem a partir dele."
+  },
+  {
+    "id": "bio-057",
+    "tema": "Diversidade da vida",
+    "pergunta": "Leveduras, bolores e cogumelos pertencem a qual reino?",
+    "resposta": "Fungos",
+    "alternativas": [
+      "Plantas",
+      "Animais",
+      "Bactérias"
+    ],
+    "explicacao": "Fungos obtêm nutrientes por absorção e, em geral, têm paredes celulares que contêm quitina."
+  },
+  {
+    "id": "bio-058",
+    "tema": "Diversidade da vida",
+    "pergunta": "Que característica distingue uma célula bacteriana de uma célula animal?",
+    "resposta": "Não possui núcleo delimitado por membrana",
+    "alternativas": [
+      "Não possui material genético",
+      "Não possui membrana plasmática",
+      "Não possui ribossomos"
+    ],
+    "explicacao": "Bactérias são procariontes. Seu DNA fica numa região chamada nucleoide, sem envoltório nuclear."
+  },
+  {
+    "id": "bio-059",
+    "tema": "Diversidade da vida",
+    "pergunta": "Qual destes organismos é formado por uma única célula que possui núcleo definido?",
+    "resposta": "Ameba",
+    "alternativas": [
+      "Bactéria",
+      "Cianobactéria",
+      "Vírus"
+    ],
+    "explicacao": "A ameba é um eucarionte unicelular. Bactérias e cianobactérias são procariontes e vírus são acelulares."
+  },
+  {
+    "id": "bio-060",
+    "tema": "Diversidade da vida",
+    "pergunta": "Um líquen é uma associação entre um fungo e qual outro parceiro principal?",
+    "resposta": "Uma alga ou cianobactéria",
+    "alternativas": [
+      "Uma minhoca",
+      "Um musgo ou samambaia",
+      "Um protozoário predador"
+    ],
+    "explicacao": "O parceiro fotossintético produz matéria orgânica. O fungo contribui com estrutura, água e minerais."
+  },
+  {
+    "id": "bio-061",
+    "tema": "Diversidade da vida",
+    "pergunta": "Na nomenclatura científica Homo sapiens, o que indica a primeira palavra?",
+    "resposta": "Gênero",
+    "alternativas": [
+      "Família",
+      "Ordem",
+      "Reino"
+    ],
+    "explicacao": "O nome de uma espécie combina o gênero, com inicial maiúscula, e o epíteto específico, com inicial minúscula."
+  },
+  {
+    "id": "bio-062",
+    "tema": "Diversidade da vida",
+    "pergunta": "Qual molécula dá resistência tanto à parede de muitos fungos quanto ao exoesqueleto dos insetos?",
+    "resposta": "Quitina",
+    "alternativas": [
+      "Celulose",
+      "Amido",
+      "Queratina"
+    ],
+    "explicacao": "A quitina é um polissacarídeo estrutural encontrado nesses dois grupos."
+  },
+  {
+    "id": "bio-063",
+    "tema": "Diversidade da vida",
+    "pergunta": "Na base de muitas cadeias alimentares oceânicas, que grupo realiza fotossíntese e flutua com as correntes?",
+    "resposta": "Fitoplâncton",
+    "alternativas": [
+      "Zooplâncton",
+      "Peixes abissais",
+      "Corais de águas frias"
+    ],
+    "explicacao": "O fitoplâncton inclui microalgas e cianobactérias que convertem energia luminosa em matéria orgânica."
+  },
+  {
+    "id": "bio-064",
+    "tema": "Diversidade da vida",
+    "pergunta": "Que característica das esponjas-do-mar permite a entrada de água para obter alimento?",
+    "resposta": "Numerosos poros no corpo",
+    "alternativas": [
+      "Um par de brânquias",
+      "Tentáculos com ventosas",
+      "Uma boca com dentes"
+    ],
+    "explicacao": "A água entra pelos poros e circula por canais onde células especializadas capturam partículas de alimento."
+  }
+]

@@ -1,0 +1,706 @@
+[
+  {
+    "id": "mus-001",
+    "musica": "Não Quero Dinheiro (Só Quero Amar)",
+    "trecho": "Não quero dinheiro, eu só quero amar",
+    "resposta": "Tim Maia",
+    "alternativas": [
+      "Jorge Ben Jor",
+      "Wilson Simonal",
+      "Cassiano"
+    ]
+  },
+  {
+    "id": "mus-002",
+    "musica": "País Tropical",
+    "trecho": "Moro num país tropical, abençoado por Deus",
+    "resposta": "Jorge Ben Jor",
+    "alternativas": [
+      "Djavan",
+      "Caetano Veloso",
+      "Gilberto Gil"
+    ]
+  },
+  {
+    "id": "mus-003",
+    "musica": "Aquele Abraço",
+    "trecho": "Alô, alô, Realengo, aquele abraço",
+    "resposta": "Gilberto Gil",
+    "alternativas": [
+      "Chico Buarque",
+      "Milton Nascimento",
+      "João Bosco"
+    ]
+  },
+  {
+    "id": "mus-004",
+    "musica": "Você é Linda",
+    "trecho": "Você é linda, mais que demais",
+    "resposta": "Caetano Veloso",
+    "alternativas": [
+      "Chico Buarque",
+      "Zé Ramalho",
+      "Belchior"
+    ]
+  },
+  {
+    "id": "mus-005",
+    "musica": "Flor de Lis",
+    "trecho": "E o meu jardim da vida ressecou, morreu",
+    "resposta": "Djavan",
+    "alternativas": [
+      "Lulu Santos",
+      "Ivan Lins",
+      "Gonzaguinha"
+    ]
+  },
+  {
+    "id": "mus-006",
+    "musica": "O Que É, O Que É?",
+    "trecho": "Viver e não ter a vergonha de ser feliz",
+    "resposta": "Gonzaguinha",
+    "alternativas": [
+      "Alceu Valença",
+      "Djavan",
+      "Zeca Baleiro"
+    ]
+  },
+  {
+    "id": "mus-007",
+    "musica": "Anunciação",
+    "trecho": "Tu vens, tu vens, eu já escuto os teus sinais",
+    "resposta": "Alceu Valença",
+    "alternativas": [
+      "Fagner",
+      "Raul Seixas",
+      "Geraldo Azevedo"
+    ]
+  },
+  {
+    "id": "mus-008",
+    "musica": "Trem das Onze",
+    "trecho": "Não posso ficar nem mais um minuto com você",
+    "resposta": "Demônios da Garoa",
+    "alternativas": [
+      "Os Originais do Samba",
+      "Fundo de Quintal",
+      "Os Cariocas"
+    ]
+  },
+  {
+    "id": "mus-009",
+    "musica": "Evidências",
+    "trecho": "E nessa loucura de dizer que não te quero",
+    "resposta": "Chitãozinho & Xororó",
+    "alternativas": [
+      "Zezé Di Camargo & Luciano",
+      "Bruno & Marrone",
+      "Leandro & Leonardo"
+    ]
+  },
+  {
+    "id": "mus-010",
+    "musica": "É o Amor",
+    "trecho": "É o amor que mexe com minha cabeça",
+    "resposta": "Zezé Di Camargo & Luciano",
+    "alternativas": [
+      "João Paulo & Daniel",
+      "Chrystian & Ralf",
+      "Bruno & Marrone"
+    ]
+  },
+  {
+    "id": "mus-011",
+    "musica": "Dormi na Praça",
+    "trecho": "Seu guarda, eu não sou vagabundo",
+    "resposta": "Bruno & Marrone",
+    "alternativas": [
+      "Edson & Hudson",
+      "Gian & Giovani",
+      "Rick & Renner"
+    ]
+  },
+  {
+    "id": "mus-012",
+    "musica": "Infiel",
+    "trecho": "Infiel, eu quero ver você morar num motel",
+    "resposta": "Marília Mendonça",
+    "alternativas": [
+      "Naiara Azevedo",
+      "Paula Fernandes",
+      "Lauana Prado"
+    ]
+  },
+  {
+    "id": "mus-013",
+    "musica": "50 Reais",
+    "trecho": "Toma aqui uns 50 reais",
+    "resposta": "Naiara Azevedo feat. Maiara & Maraisa",
+    "alternativas": [
+      "Simone & Simaria",
+      "Marília Mendonça",
+      "Jorge & Mateus"
+    ]
+  },
+  {
+    "id": "mus-014",
+    "musica": "Ai Se Eu Te Pego",
+    "trecho": "Nossa, nossa, assim você me mata",
+    "resposta": "Michel Teló",
+    "alternativas": [
+      "Gusttavo Lima",
+      "Luan Santana",
+      "Lucas Lucco"
+    ]
+  },
+  {
+    "id": "mus-015",
+    "musica": "Balada",
+    "trecho": "Tchê tcherere tchê tchê",
+    "resposta": "Gusttavo Lima",
+    "alternativas": [
+      "Luan Santana",
+      "Michel Teló",
+      "Cristiano Araújo"
+    ]
+  },
+  {
+    "id": "mus-016",
+    "musica": "Meteoro",
+    "trecho": "Te dei o sol, te dei o mar",
+    "resposta": "Luan Santana",
+    "alternativas": [
+      "Gusttavo Lima",
+      "Lucas Lucco",
+      "Thiaguinho"
+    ]
+  },
+  {
+    "id": "mus-017",
+    "musica": "Tempo Perdido",
+    "trecho": "Temos nosso próprio tempo",
+    "resposta": "Legião Urbana",
+    "alternativas": [
+      "Titãs",
+      "Paralamas do Sucesso",
+      "Engenheiros do Hawaii"
+    ]
+  },
+  {
+    "id": "mus-018",
+    "musica": "Epitáfio",
+    "trecho": "O acaso vai me proteger",
+    "resposta": "Titãs",
+    "alternativas": [
+      "Skank",
+      "Capital Inicial",
+      "Ira!"
+    ]
+  },
+  {
+    "id": "mus-019",
+    "musica": "Vou Deixar",
+    "trecho": "Vou deixar a vida me levar",
+    "resposta": "Skank",
+    "alternativas": [
+      "Jota Quest",
+      "Cidade Negra",
+      "O Rappa"
+    ]
+  },
+  {
+    "id": "mus-020",
+    "musica": "Dias Melhores",
+    "trecho": "Dias melhores pra sempre",
+    "resposta": "Jota Quest",
+    "alternativas": [
+      "Skank",
+      "Detonautas",
+      "LS Jack"
+    ]
+  },
+  {
+    "id": "mus-021",
+    "musica": "Meu Erro",
+    "trecho": "O meu erro foi crer que estar ao seu lado",
+    "resposta": "Os Paralamas do Sucesso",
+    "alternativas": [
+      "Barão Vermelho",
+      "Biquini Cavadão",
+      "Capital Inicial"
+    ]
+  },
+  {
+    "id": "mus-022",
+    "musica": "À Sua Maneira",
+    "trecho": "Perdendo o meu tempo a noite inteira",
+    "resposta": "Capital Inicial",
+    "alternativas": [
+      "Skank",
+      "Charlie Brown Jr.",
+      "Titãs"
+    ]
+  },
+  {
+    "id": "mus-023",
+    "musica": "Proibida pra Mim (Grazon)",
+    "trecho": "Se não eu, quem vai fazer você feliz?",
+    "resposta": "Charlie Brown Jr.",
+    "alternativas": [
+      "Raimundos",
+      "CPM 22",
+      "Pitty"
+    ]
+  },
+  {
+    "id": "mus-024",
+    "musica": "Admirável Chip Novo",
+    "trecho": "Pense, fale, compre, beba",
+    "resposta": "Pitty",
+    "alternativas": [
+      "Rita Lee",
+      "Cássia Eller",
+      "Ana Carolina"
+    ]
+  },
+  {
+    "id": "mus-025",
+    "musica": "Só Hoje",
+    "trecho": "Com qualquer humor, com qualquer sorriso",
+    "resposta": "Jota Quest",
+    "alternativas": [
+      "Los Hermanos",
+      "LS Jack",
+      "Cidade Negra"
+    ]
+  },
+  {
+    "id": "mus-026",
+    "musica": "Onde Você Mora?",
+    "trecho": "Aonde você foi morar?",
+    "resposta": "Cidade Negra",
+    "alternativas": [
+      "Natiruts",
+      "O Rappa",
+      "Maneva"
+    ]
+  },
+  {
+    "id": "mus-027",
+    "musica": "Pescador de Ilusões",
+    "trecho": "Valeu a pena, ê, ê, valeu a pena",
+    "resposta": "O Rappa",
+    "alternativas": [
+      "Planet Hemp",
+      "Raimundos",
+      "Charlie Brown Jr."
+    ]
+  },
+  {
+    "id": "mus-028",
+    "musica": "O Segundo Sol",
+    "trecho": "Quando o segundo sol chegar",
+    "resposta": "Cássia Eller",
+    "alternativas": [
+      "Marisa Monte",
+      "Pitty",
+      "Adriana Calcanhotto"
+    ]
+  },
+  {
+    "id": "mus-029",
+    "musica": "Lança Perfume",
+    "trecho": "Lança, menina, lança todo esse perfume",
+    "resposta": "Rita Lee",
+    "alternativas": [
+      "Gal Costa",
+      "Baby do Brasil",
+      "Marina Lima"
+    ]
+  },
+  {
+    "id": "mus-030",
+    "musica": "Metamorfose Ambulante",
+    "trecho": "Eu prefiro ser essa metamorfose ambulante",
+    "resposta": "Raul Seixas",
+    "alternativas": [
+      "Belchior",
+      "Zé Ramalho",
+      "Lulu Santos"
+    ]
+  },
+  {
+    "id": "mus-031",
+    "musica": "Como uma Onda (Zen-Surfismo)",
+    "trecho": "Tudo passa, tudo sempre passará",
+    "resposta": "Lulu Santos",
+    "alternativas": [
+      "Frejat",
+      "Cazuza",
+      "Nando Reis"
+    ]
+  },
+  {
+    "id": "mus-032",
+    "musica": "Exagerado",
+    "trecho": "Exagerado, jogado aos teus pés",
+    "resposta": "Cazuza",
+    "alternativas": [
+      "Lobão",
+      "Paulo Ricardo",
+      "Renato Russo"
+    ]
+  },
+  {
+    "id": "mus-033",
+    "musica": "Deixa a Vida Me Levar",
+    "trecho": "Deixa a vida me levar, vida leva eu",
+    "resposta": "Zeca Pagodinho",
+    "alternativas": [
+      "Arlindo Cruz",
+      "Jorge Aragão",
+      "Martinho da Vila"
+    ]
+  },
+  {
+    "id": "mus-034",
+    "musica": "Não Deixe o Samba Morrer",
+    "trecho": "Não deixe o samba morrer, não deixe o samba acabar",
+    "resposta": "Alcione",
+    "alternativas": [
+      "Beth Carvalho",
+      "Clara Nunes",
+      "Elza Soares"
+    ]
+  },
+  {
+    "id": "mus-035",
+    "musica": "Vou Festejar",
+    "trecho": "Você pagou com traição",
+    "resposta": "Beth Carvalho",
+    "alternativas": [
+      "Dona Ivone Lara",
+      "Leci Brandão",
+      "Jovelina Pérola Negra"
+    ]
+  },
+  {
+    "id": "mus-036",
+    "musica": "Tá Escrito",
+    "trecho": "Erga essa cabeça, mete o pé e vai na fé",
+    "resposta": "Grupo Revelação",
+    "alternativas": [
+      "Exaltasamba",
+      "Sorriso Maroto",
+      "Pixote"
+    ]
+  },
+  {
+    "id": "mus-037",
+    "musica": "Cheia de Manias",
+    "trecho": "Cheia de manias, toda dengosa",
+    "resposta": "Raça Negra",
+    "alternativas": [
+      "Só Pra Contrariar",
+      "Katinguelê",
+      "Art Popular"
+    ]
+  },
+  {
+    "id": "mus-038",
+    "musica": "Essa Tal Liberdade",
+    "trecho": "Quero te abraçar, quero te beijar",
+    "resposta": "Só Pra Contrariar",
+    "alternativas": [
+      "Raça Negra",
+      "Soweto",
+      "Negritude Jr."
+    ]
+  },
+  {
+    "id": "mus-039",
+    "musica": "Fugidinha",
+    "trecho": "O jeito é dar uma fugidinha com você",
+    "resposta": "Michel Teló",
+    "alternativas": [
+      "Luan Santana",
+      "Gusttavo Lima",
+      "Jorge & Mateus"
+    ]
+  },
+  {
+    "id": "mus-040",
+    "musica": "Festa",
+    "trecho": "Festa no gueto, pode vir, pode chegar",
+    "resposta": "Ivete Sangalo",
+    "alternativas": [
+      "Claudia Leitte",
+      "Daniela Mercury",
+      "Wanessa Camargo"
+    ]
+  },
+  {
+    "id": "mus-041",
+    "musica": "Show das Poderosas",
+    "trecho": "Prepara que agora é a hora",
+    "resposta": "Anitta",
+    "alternativas": [
+      "Ludmilla",
+      "Iza",
+      "Lexa"
+    ]
+  },
+  {
+    "id": "mus-042",
+    "musica": "Pesadão",
+    "trecho": "Pesadão, pesadão, dão, dão",
+    "resposta": "IZA feat. Marcelo Falcão",
+    "alternativas": [
+      "Anitta feat. J Balvin",
+      "Ludmilla feat. Anitta",
+      "Gloria Groove"
+    ]
+  },
+  {
+    "id": "mus-043",
+    "musica": "Cheguei",
+    "trecho": "Cheguei chegando, bagunçando a zorra toda",
+    "resposta": "Ludmilla",
+    "alternativas": [
+      "Anitta",
+      "Valesca Popozuda",
+      "Lexa"
+    ]
+  },
+  {
+    "id": "mus-044",
+    "musica": "Jenifer",
+    "trecho": "O nome dela é Jenifer",
+    "resposta": "Gabriel Diniz",
+    "alternativas": [
+      "Wesley Safadão",
+      "Xand Avião",
+      "Léo Santana"
+    ]
+  },
+  {
+    "id": "mus-045",
+    "musica": "Burguesinha",
+    "trecho": "Burguesinha, burguesinha, burguesinha, burguesinha",
+    "resposta": "Seu Jorge",
+    "alternativas": [
+      "Jorge Ben Jor",
+      "Marcelo D2",
+      "Zeca Baleiro"
+    ]
+  },
+  {
+    "id": "mus-046",
+    "musica": "Já Sei Namorar",
+    "trecho": "Eu sou de ninguém, eu sou de todo mundo",
+    "resposta": "Tribalistas",
+    "alternativas": [
+      "Kid Abelha",
+      "Melim",
+      "Anavitória"
+    ]
+  },
+  {
+    "id": "mus-047",
+    "musica": "Amei Te Ver",
+    "trecho": "Eu amei te ver, eu amei te ver",
+    "resposta": "Tiago Iorc",
+    "alternativas": [
+      "Vitor Kley",
+      "Silva",
+      "Rubel"
+    ]
+  },
+  {
+    "id": "mus-048",
+    "musica": "O Sol",
+    "trecho": "Ô sol, vê se não esquece e me ilumina",
+    "resposta": "Vitor Kley",
+    "alternativas": [
+      "Tiago Iorc",
+      "Silva",
+      "Jão"
+    ]
+  },
+  {
+    "id": "mus-049",
+    "musica": "Billie Jean",
+    "trecho": "Billie Jean is not my lover",
+    "resposta": "Michael Jackson",
+    "alternativas": [
+      "Prince",
+      "Stevie Wonder",
+      "Lionel Richie"
+    ]
+  },
+  {
+    "id": "mus-050",
+    "musica": "Like a Prayer",
+    "trecho": "When you call my name, it's like a little prayer",
+    "resposta": "Madonna",
+    "alternativas": [
+      "Whitney Houston",
+      "Cyndi Lauper",
+      "Cher"
+    ]
+  },
+  {
+    "id": "mus-051",
+    "musica": "Rolling in the Deep",
+    "trecho": "We could have had it all",
+    "resposta": "Adele",
+    "alternativas": [
+      "Amy Winehouse",
+      "Sia",
+      "Duffy"
+    ]
+  },
+  {
+    "id": "mus-052",
+    "musica": "Bad Romance",
+    "trecho": "I want your love and I want your revenge",
+    "resposta": "Lady Gaga",
+    "alternativas": [
+      "Katy Perry",
+      "Britney Spears",
+      "Dua Lipa"
+    ]
+  },
+  {
+    "id": "mus-053",
+    "musica": "Single Ladies (Put a Ring on It)",
+    "trecho": "All the single ladies, all the single ladies",
+    "resposta": "Beyoncé",
+    "alternativas": [
+      "Rihanna",
+      "Alicia Keys",
+      "Jennifer Lopez"
+    ]
+  },
+  {
+    "id": "mus-054",
+    "musica": "Umbrella",
+    "trecho": "Under my umbrella, ella, ella, eh, eh, eh",
+    "resposta": "Rihanna feat. Jay-Z",
+    "alternativas": [
+      "Beyoncé feat. Jay-Z",
+      "Fergie feat. Ludacris",
+      "Alicia Keys feat. Usher"
+    ]
+  },
+  {
+    "id": "mus-055",
+    "musica": "Shape of You",
+    "trecho": "I'm in love with the shape of you",
+    "resposta": "Ed Sheeran",
+    "alternativas": [
+      "Shawn Mendes",
+      "Justin Bieber",
+      "Harry Styles"
+    ]
+  },
+  {
+    "id": "mus-056",
+    "musica": "Blinding Lights",
+    "trecho": "I said, ooh, I'm blinded by the lights",
+    "resposta": "The Weeknd",
+    "alternativas": [
+      "Bruno Mars",
+      "Post Malone",
+      "Justin Timberlake"
+    ]
+  },
+  {
+    "id": "mus-057",
+    "musica": "We Will Rock You",
+    "trecho": "We will, we will rock you",
+    "resposta": "Queen",
+    "alternativas": [
+      "AC/DC",
+      "Kiss",
+      "Aerosmith"
+    ]
+  },
+  {
+    "id": "mus-058",
+    "musica": "Smells Like Teen Spirit",
+    "trecho": "With the lights out, it's less dangerous",
+    "resposta": "Nirvana",
+    "alternativas": [
+      "Pearl Jam",
+      "Soundgarden",
+      "Alice in Chains"
+    ]
+  },
+  {
+    "id": "mus-059",
+    "musica": "Wonderwall",
+    "trecho": "Because maybe, you're gonna be the one that saves me",
+    "resposta": "Oasis",
+    "alternativas": [
+      "Blur",
+      "Radiohead",
+      "The Verve"
+    ]
+  },
+  {
+    "id": "mus-060",
+    "musica": "In the End",
+    "trecho": "I tried so hard and got so far",
+    "resposta": "Linkin Park",
+    "alternativas": [
+      "Evanescence",
+      "Green Day",
+      "Foo Fighters"
+    ]
+  },
+  {
+    "id": "mus-061",
+    "musica": "Livin’ on a Prayer",
+    "trecho": "Whoa, we're halfway there",
+    "resposta": "Bon Jovi",
+    "alternativas": [
+      "Guns N’ Roses",
+      "Europe",
+      "Def Leppard"
+    ]
+  },
+  {
+    "id": "mus-062",
+    "musica": "Dancing Queen",
+    "trecho": "You are the dancing queen",
+    "resposta": "ABBA",
+    "alternativas": [
+      "Bee Gees",
+      "Blondie",
+      "Boney M."
+    ]
+  },
+  {
+    "id": "mus-063",
+    "musica": "Take On Me",
+    "trecho": "Take on me, take me on",
+    "resposta": "a-ha",
+    "alternativas": [
+      "Duran Duran",
+      "Tears for Fears",
+      "Pet Shop Boys"
+    ]
+  },
+  {
+    "id": "mus-064",
+    "musica": "I Want It That Way",
+    "trecho": "Tell me why, ain't nothin' but a heartache",
+    "resposta": "Backstreet Boys",
+    "alternativas": [
+      "NSYNC",
+      "Westlife",
+      "One Direction"
+    ]
+  }
+]
