@@ -1,4 +1,5 @@
-import {seats,kinds,topics,labels,times,lead,phaseKey,deadline,yearName,coords,kmText,valid,score,banks,deal,unpack,roster} from './engine.js';
+import {seats,kinds,topics,labels,times,lead,phaseKey,deadline,yearName,coords,kmText,valid,score,banks,movieBank,typedMovie,deal,unpack,roster} from './engine.js';
+import {movieVote,bindMovieInput} from './movies.js';
 import {connect,state,validCode,newId} from './online.js';
 import {atlas,globe} from './globe.js';
 import {icon,wheel,colors} from './art.js';
@@ -55,7 +56,7 @@ $('#help').onclick=()=>{
     'Gire o globo, amplie e toque no local. Até 300 km valem 100. A pontuação cai até zerar a 3.000 km. Se dois ou mais responderem e todos zerarem, o mais próximo ganha 30.',
     'Arraste pelos pontinhos ou use as setas. Cada item na posição certa vale 20. Se o tempo acabar, vale a última ordem enviada automaticamente.',
     'Duas perguntas sobre seres vivos. Cada acerto vale 50.',
-    'Adivinhe dois filmes pela pista. O ano e a direção aparecem com o tempo. Cada acerto vale 50.',
+    'Digite o título de cada filme ou escolha uma sugestão e confirme. Vale o nome em inglês ou a tradução disponível. O ano e a direção aparecem com o tempo. Cada acerto vale 50.',
     'Leia dois trechos de refrões e escolha o intérprete de cada gravação. Cada acerto vale 50.'
   ];
   modal('Como jogar','<p>De 2 a 6 pessoas jogam ao mesmo tempo. São 9 desafios e até 600 pontos. Você também pode treinar sozinho.</p><div class="rules">'+topics.map((k,i)=>'<div>'+badge(k)+'<div><strong>'+labels[k]+'</strong><p>'+how[i]+'</p></div></div>').join('')+'</div><p>Toque em <b>Confirmar</b> para enviar. Fora da rodada de ordenação, respostas sem confirmação valem zero. Em caso de empate no total, a vitória é compartilhada.</p>'+button('dismiss','Entendi','primary','check'));
@@ -134,6 +135,7 @@ async function enterRoom(action){
   page('<section class="fallback"><p>Entrando…</p></section>');
   atlas().catch(()=>{});
   if(solo||s.me==='a')dataBanks().catch(()=>{});
+  else movieBank().catch(()=>{});
   s.clock=setInterval(tick,200);
   if(solo)syncTable(s,{players:{a:{name,uid:'local'}},state:state('lobby',0,Date.now())});
   else s.off=net.watch(t=>syncTable(s,t),v=>{if(s===session){s.online=v;network();updateControls();tick();if(v&&s.t?.state.phase==='play'&&s.t.state.n===2)queueOrder(s)}},ms=>{s.offset=ms},e=>{if(s===session){endSession();showError(e)}});
@@ -246,7 +248,8 @@ function updateControls(){
   const ids=roster(t),count=ids.filter(x=>submitted(s,x)).length,done=submitted(s);
   const stop=done||s.inFlight||now(s)>=deadline(t.state)||!s.started;
   const controls=$('#controls');controls.inert=stop;controls.classList.toggle('frozen',stop);
-  $('#send').disabled=stop||!s.online||!valid(s.cards[t.state.n].kind,currentGuess(s));
+  const card=s.cards[t.state.n];
+  $('#send').disabled=stop||!s.online||!valid(card.kind,currentGuess(s),card.options);
   $('#send').classList.toggle('done',done);
   const label=done?'Resposta enviada':s.inFlight?'Enviando…':!s.online?'Reconectando…':now(s)>=deadline(t.state)?'Tempo esgotado':'Confirmar';
   if($('#send').dataset.status!==label){
@@ -259,6 +262,7 @@ function currentGuess(s){
   const c=s.cards[s.t.state.n],d=s.draft;
   if(c.kind==='ano')return d.year?(d.bc?'-':'')+d.year.replace(/^0+/,''):'';
   if(c.kind==='ordem')return d.order||c.start;
+  if(typedMovie(c))return movieVote(c,d.movie);
   return d.guess;
 }
 function saveDraft(s){
@@ -280,7 +284,7 @@ function queueOrder(s){
 }
 async function submit(s){
   const t=s.t,n=t.state.n,val=currentGuess(s),key=s.roundKey;
-  if(t.state.phase!=='play'||!s.started||submitted(s)||s.inFlight||!s.online||now(s)>=deadline(t.state)||!valid(s.cards[n].kind,val))return;
+  if(t.state.phase!=='play'||!s.started||submitted(s)||s.inFlight||!s.online||now(s)>=deadline(t.state)||!valid(s.cards[n].kind,val,s.cards[n].options))return;
   clearTimeout(s.orderTimer);s.inFlight=true;updateControls();
   try{
     if(s.solo){
@@ -417,6 +421,11 @@ function challenge(s,c){
   const question=c.kind==='bio'?'<p class="kicker">'+esc(c.tema)+'</p><h1>'+esc(c.pergunta)+'</h1>':c.kind==='filme'?
     '<div class="film-guide"><span>'+esc(c.genre)+'</span><span id="movieYear" hidden>'+esc(c.year)+'</span><span id="movieDir" hidden>'+esc(c.director)+'</span></div><h1 class="synopsis">'+esc(c.clue)+'</h1>':
     '<div class="wave" aria-hidden="true">'+[5,9,19,12,27,18,35,16,8,22,32,15,21,9,5].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div><h1 class="lyric">“'+esc(c.trecho)+'”</h1>';
+  if(typedMovie(c))return question+
+    '<div class="movie-search"><label for="movieTitle">Título do filme</label>'+
+    '<input id="movieTitle" type="search" role="combobox" aria-autocomplete="list" aria-controls="movieList" aria-expanded="false" aria-describedby="movieHint" '+
+    'autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="120" placeholder="Digite o nome do filme" value="'+esc(d.movie||'')+'">'+
+    '<ul id="movieList" role="listbox" aria-label="Sugestões de filmes" hidden></ul><p id="movieHint" role="status"></p></div>';
   return question+'<div class="options">'+c.options.map((v,i)=>'<button type="button" data-choice="'+i+'" aria-pressed="'+(d.guess===String(i))+'"><b>'+'ABCD'[i]+'</b><span>'+esc(v)+'</span>'+icon('check',19)+'</button>').join('')+'</div>';
 }
 function play(s){
@@ -437,6 +446,8 @@ function play(s){
       s.draft.bc=b.dataset.era==='0';
       for(const el of app.querySelectorAll('[data-era]'))el.setAttribute('aria-pressed',String(el===b));saveDraft(s);
     };
+  }else if(typedMovie(c)){
+    bindMovieInput($('#movieTitle'),movieBank(),value=>{s.draft.movie=value;saveDraft(s)});
   }else if(k==='ordem')sortEvents(s,c);
   else if(k==='lugar'){
     photo(c);
@@ -458,7 +469,7 @@ function solution(c){
     '<div class="geo-legend"><span>● Resposta</span> Toque em um palpite para localizá-lo.</div><a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(c.file)+'" rel="noopener noreferrer" target="_blank" class="credit">Foto no Wikimedia Commons ↗</a>';
   if(c.kind==='ordem')return '<h1>'+esc(c.title)+'</h1><ol class="solution">'+c.items.map(([v,z],i)=>'<li><b>'+(i+1)+'</b><span>'+esc(v)+'</span><small>'+esc(z)+'</small></li>').join('')+'</ol>'+
     (/^https?:\/\//i.test(c.url)?'<a class="credit" target="_blank" rel="noopener noreferrer" href="'+esc(c.url)+'">'+esc(c.source)+' ↗</a>':'');
-  const right=esc(c.options[c.correct]);
+  const right=esc(c.kind==='filme'?c.title:c.options[c.correct]);
   if(c.kind==='filme')return '<div class="movie-answer">'+(/^\/[\w-]+\.jpg$/.test(c.poster)?'<img id="poster" alt="" width="80" src="https://image.tmdb.org/t/p/w185'+esc(c.poster)+'">':'')+'<div><h1>'+right+'</h1>'+(c.original!==c.title?'<em>'+esc(c.original)+'</em>':'')+'<p>'+esc(c.year)+' · '+esc(c.director)+'</p></div></div>';
   if(c.kind==='musica')return '<h1>'+right+'</h1><h3>'+esc(c.musica)+'</h3><p>“'+esc(c.trecho)+'”</p>';
   return '<h1>'+right+'</h1><p>'+esc(c.explicacao)+'</p>';
@@ -468,7 +479,9 @@ function reveal(s){
   const n=s.t.state.n,c=s.cards[n],rows=s.history.get(n),mine=rows.find(r=>r.id===s.me),sums=totals(s);
   const lines=sorted(s,sums).map(id=>{
     const row=rows.find(r=>r.id===id);
-    let info='<span class="who"><strong>'+esc(s.t.players[id].name)+(id===s.me?' · você':'')+'</strong><small>'+esc(row.guess)+(row.detail?' · '+esc(row.detail):'')+'</small></span>';
+    const ownMovie=id===s.me&&typedMovie(c)&&row.v!==null&&row.v===currentGuess(s);
+    const guess=ownMovie?s.draft.movie.trim():row.guess;
+    let info='<span class="who"><strong>'+esc(s.t.players[id].name)+(id===s.me?' · você':'')+'</strong><small>'+esc(guess)+(row.detail?' · '+esc(row.detail):'')+'</small></span>';
     if(row.order)info='<details><summary>'+info+'</summary><ol>'+row.order.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol></details>';
     if(row.loc)info='<button class="who-btn" data-do="focus" data-id="'+id+'">'+info+icon('home',16)+'</button>';
     return '<li>'+chip(id)+info+'<span class="gain">+'+row.points+'</span><strong>'+sums[id]+'</strong></li>';

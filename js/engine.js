@@ -27,18 +27,21 @@ export function coords(s){
   const [lat,lng]=s.split(',').map(Number);
   return Math.abs(lat)<=90&&Math.abs(lng)<=180?{lat,lng}:null;
 }
-export function valid(k,v){
+// Partidas iniciadas na versão anterior ainda usam os índices das quatro opções.
+export const typedMovie=card=>card.kind==='filme'&&!card.options;
+export function valid(k,v,options){
   if(typeof v!=='string')return false;
   if(k==='ano')return /^-?[1-9]\d{0,8}$/.test(v);
   if(k==='lugar')return !!coords(v);
   if(k==='ordem')return /^[0-4]{5}$/.test(v)&&new Set(v).size===5;
+  if(k==='filme'&&!options)return v==='0'||v==='1';
   return /^[0-3]$/.test(v);
 }
 export function score(card,players,slips={}){
   const k=card.kind;
   const lines=players.map(id=>{
     const v=slips[id],row={id,points:0,guess:'Sem resposta',detail:'',v:null};
-    if(!valid(k,v))return row;
+    if(!valid(k,v,card.options))return row;
     row.v=v;
     if(k==='ano'){
       row.delta=gap(+v,card.year);
@@ -54,6 +57,9 @@ export function score(card,players,slips={}){
       row.guess=count+' de 5 posições';
       row.points=count*20;
       row.order=Array.from(v).map(i=>card.items[i][0]);
+    }else if(typedMovie(card)){
+      row.guess=v==='1'?'Acertou':'Errou';
+      row.points=v==='1'?50:0;
     }else{
       row.guess=card.options[+v];
       row.points=+v===card.correct?50:0;
@@ -138,18 +144,28 @@ export function prepare(k,raw,pt={}){
     ids.add(o.id);return o;
   }).filter(Boolean);
 }
+async function load(name){
+  try{return await readFile('bancos/'+name)}
+  catch{throw Error('Não consegui abrir bancos/'+name+'. Confira os arquivos e a conexão.')}
+}
+async function sharedBank(k){
+  const [repo,path]=shared[k];
+  const pt=k==='filme'?JSON.parse(await load('cinema-pt.json')):{};
+  if(!window.GIRO_LOCAL){
+    try{return prepare(k,await readFile(base+repo+'/'+path,5200),pt)}
+    catch(e){console.info('Giro: usando a cópia local de '+path,e.message)}
+  }
+  return prepare(k,await load(path),pt);
+}
+// Os convidados só precisam do catálogo de cinema para completar os títulos.
+let movies;
+export function movieBank(){
+  return movies??=sharedBank('filme').catch(e=>{movies=null;throw e});
+}
 export async function banks(){
-  const load=async(name)=>{try{return await readFile('bancos/'+name)}catch{throw Error('Não consegui abrir bancos/'+name+'. Confira os arquivos e a conexão.')}};
-  const pt=JSON.parse(await load('cinema-pt.json'));
   const pairs=await Promise.all(topics.map(async k=>{
-    if(shared[k]){
-      const [repo,path]=shared[k];
-      if(!window.GIRO_LOCAL){
-        try{return [k,prepare(k,await readFile(base+repo+'/'+path,5200),pt)]}
-        catch(e){console.info('Giro: usando a cópia local de '+path,e.message)}
-      }
-      return [k,prepare(k,await load(path),pt)];
-    }
+    if(k==='filme')return [k,await movieBank()];
+    if(shared[k])return [k,await sharedBank(k)];
     const path=k==='bio'?'biologia.json':'musicas.json';
     try{return [k,prepare(k,await load(path))]}catch(e){throw Error('Confira '+path+'. '+e.message)}
   }));
@@ -160,9 +176,9 @@ export function deal(db,history={},full=false){
   const used={...history},cards=[];
   const films=full?db.filme:db.filme.filter(x=>x.pt);
   for(const k of topics){
-    const list=k==='filme'&&films.length>=4?films:db[k];
     const count=kinds.filter(t=>t===k).length;
-    if(list.length<(k==='filme'?4:count))throw Error('Poucos itens em '+labels[k]);
+    const list=k==='filme'&&films.length>=count?films:db[k];
+    if(list.length<count)throw Error('Poucos itens em '+labels[k]);
     const key=k==='filme'&&full?'filmeEN':k;
     let past=new Set(used[key]||[]);
     const chosen=[];
@@ -177,15 +193,8 @@ export function deal(db,history={},full=false){
       let c={...x,kind:k};
       if(k==='ordem'){
         do{c.start=shuffle('01234').join('')}while(c.start==='01234');
-      }else if(k==='filme'||k==='bio'||k==='musica'){
-        let answer=x.resposta,wrong=x.alternativas;
-        if(k==='filme'){
-          answer=x.title;
-          const alt=shuffle(list.filter(a=>a.title!==answer&&!chosen.includes(a)));
-          const similar=alt.filter(a=>a.genre.split(' · ')[0]===x.genre.split(' · ')[0]);
-          wrong=[...new Set([...similar,...alt,...list].map(a=>a.title).filter(t=>t!==answer))].slice(0,3);
-        }
-        c.options=shuffle([answer,...wrong]);c.correct=c.options.indexOf(answer);
+      }else if(k==='bio'||k==='musica'){
+        c.options=shuffle([x.resposta,...x.alternativas]);c.correct=c.options.indexOf(x.resposta);
         delete c.resposta;delete c.alternativas;
       }
       cards.push(c);
@@ -196,7 +205,8 @@ export function deal(db,history={},full=false){
 export function unpack(deck){
   const cards=JSON.parse(deck.pack);
   if(!Array.isArray(cards)||cards.length!==9||cards.some((c,i)=>c?.kind!==kinds[i]||
-    (i>=3&&(!Array.isArray(c.options)||c.options.length!==4||!c.options.every(textOK)||!Number.isInteger(c.correct)||c.correct<0||c.correct>3))||
+    (c.kind==='filme'&&![c.original,c.title,c.year,c.clue].every(textOK))||
+    (i>=3&&!typedMovie(c)&&(!Array.isArray(c.options)||c.options.length!==4||!c.options.every(textOK)||!Number.isInteger(c.correct)||c.correct<0||c.correct>3))||
     (i===2&&(!valid('ordem',c.start)||c.items?.length!==5))))throw Error('Partida inválida. Volte ao início e crie outra sala.');
   return cards;
 }

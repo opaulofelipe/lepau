@@ -154,6 +154,18 @@ dialog::backdrop{background:rgba(25,25,35,.56)}
 .film-guide{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .film-guide span{font-size:.79rem;font-weight:700;background:#eee9ff;border-radius:7px;padding:4px 9px}
 #controls .synopsis{font-size:clamp(1.24rem,2.6vw,1.63rem);line-height:1.23;letter-spacing:-.02em;font-weight:660;text-wrap:pretty}
+.movie-search{margin-top:24px}
+.movie-search label{display:block;font-size:.95rem;font-weight:750;margin-bottom:7px}
+#movieList{margin-top:7px;max-height:min(245px,32svh);overflow-y:auto;overscroll-behavior:contain;border:1.5px solid var(--ink);border-radius:14px;background:white}
+#movieList li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 15px;min-height:48px;font-weight:700;cursor:pointer;line-height:1.25;touch-action:manipulation}
+#movieList li+li{border-top:1px solid var(--hair)}
+#movieList span{overflow-wrap:anywhere}
+#movieList small{display:block;font-weight:520}
+#movieList span small{margin-top:3px}
+#movieList [aria-selected=true]{background:#eee9ff;box-shadow:inset 4px 0 var(--accent)}
+#movieHint:not(:empty){margin-top:9px;color:var(--muted);font-size:.9rem}
+.frozen #movieList,.frozen #movieHint{display:none}
+@media (hover:hover){#movieList li:hover{background:#eee9ff}}
 .wave{display:flex;justify-content:center;align-items:center;gap:4px;margin:9px 0 16px}
 .wave i{width:5px;background:#d53d85;border-radius:9px}
 #controls .lyric{text-align:center;font-size:clamp(1.6rem,3.5vw,2.28rem);text-wrap:balance}

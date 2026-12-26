@@ -34,7 +34,7 @@ Todos recebem os mesmos enunciados e as mesmas opções. Há três segundos de p
 | Lugar | 90 s | 100 até 300 km de distância. A pontuação decresce até zero a 3.000 km. Se ao menos dois responderem e todos zerarem, o mais próximo recebe 30 pontos, inclusive em empate. |
 | Ordem | 60 s | 20 por posição correta. Arraste pela alça ou use as setas. Ao terminar o tempo, vale a última ordem recebida pelo banco, mesmo sem confirmar. |
 | Biologia × 2 | 30 s | 50 por acerto. A resposta vem com uma explicação. |
-| Cinema × 2 | 45 s | 50 por acerto. Após 15 s, aparece o ano. Após 30 s, aparece a direção. |
+| Cinema × 2 | 45 s | Digite o título do filme ou escolha uma sugestão. Cada acerto vale 50 pontos. Após 15 s, aparece o ano. Após 30 s, aparece a direção. |
 | Música × 2 | 30 s | 50 por acerto. Identifique o intérprete da gravação pelo trecho escrito do refrão. |
 
 No globo, arraste para girar e toque para marcar. Use a pinça, a roda do mouse ou os botões de zoom. **Mapa** alterna para uma projeção plana. Com o teclado, foque o globo, use as setas e pressione Enter para escolher o centro. Na revelação, toque no palpite de cada pessoa para localizá-lo. Na ordenação, abra o palpite de cada jogador para ver a sequência enviada.
@@ -63,6 +63,10 @@ Os outros quatro bancos vêm, preferencialmente, dos seus projetos publicados. A
 | [CinemaBattle](https://opaulofelipe.github.io/CinemaBattle/filmes.csv) | `bancos/filmes.csv` | 2.825 |
 
 No lobby, o anfitrião escolhe entre o conjunto de cinema em português e o catálogo completo. Para incluir um filme na seleção em português, mantenha o registro no CSV e acrescente a pista traduzida ao JSON. A seleção completa usa as pistas em português quando disponíveis.
+
+O campo de cinema pesquisa o catálogo inteiro pelo título do CSV e pelas traduções cadastradas. Toque em uma sugestão ou use as setas e Enter. Também vale digitar o título completo sem escolher uma sugestão. A correção ignora maiúsculas, acentos, espaços e pontuação. Para filmes homônimos, a sugestão inclui o ano da versão escolhida. Toque em **Confirmar** para enviar.
+
+As regras atuais do Firebase continuam válidas. O navegador compara o palpite com o título e envia apenas o resultado da rodada de cinema. Na revelação, cada pessoa vê o próprio palpite e se os demais acertaram, erraram ou deixaram de responder.
 
 O histórico de sorteios fica no navegador de quem cria a partida. Os desafios são sorteados sem reposição até esgotar cada banco. Cada catálogo de cinema tem seu próprio histórico. Com 64 itens e duas questões por partida, Biologia e Música rendem 32 partidas por ciclo. Se o armazenamento local for bloqueado, apagado ou trocado, o histórico pode recomeçar.
 
