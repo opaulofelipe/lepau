@@ -1,12 +1,12 @@
 import {firebaseConfig} from './firebase-config.js';
-import {seats,phaseKey,times,lead} from './engine.js';
+import {seats,phaseKey,version,secondsFor,lead} from './engine.js';
 
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const makeCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>alphabet[v%alphabet.length]).join('');
 export const validCode=c=>/^[A-HJ-NP-Z2-9]{6}$/.test(c);
 export const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
-export function state(phase,n,since){
-  return {phase,n,since,ttl:phase==='play'?times[n]*1000+lead:0};
+export function state(phase,n,since,v=version){
+  return {phase,n,since,ttl:phase==='play'?secondsFor(n,v)*1000+lead:0};
 }
 let ready;
 async function service(){
@@ -29,14 +29,22 @@ export async function enter({D,db,uid},name,code,restore=false){
   if(!creating&&!validCode(code))throw Error('O código deve ter seis letras ou números de 2 a 9.');
   const route=(p='')=>D.ref(db,'giro/'+code+(p?'/'+p:''));
   const read=async p=>(await D.get(route(p))).val();
-  const next=(p,n)=>state(p,n,D.serverTimestamp());
-  let me;
+  let me,roomVersion=version;
+  const next=(p,n)=>state(p,n,D.serverTimestamp(),roomVersion);
   if(creating){
     me='a';
     for(let i=0;i<5;i++){
       code=makeCode();
       if(await read('table'))continue;
-      await D.set(route('table'),{version:1,players:{a:{uid,name}},state:next('lobby',0)});
+      const create=()=>D.set(route('table'),{version:roomVersion,players:{a:{uid,name}},state:next('lobby',0)});
+      try{await create()}
+      catch(e){
+        // Antes da publicação das novas regras, o banco só aceita salas da versão 1.
+        if(!/permission.denied/i.test(e.code+' '+e.message))throw e;
+        if(await read('table'))continue;
+        roomVersion=1;
+        await create();
+      }
       break;
     }
     if((await read('table'))?.players?.a?.uid!==uid)throw Error('Não foi possível reservar um código. Tente novamente.');
@@ -44,7 +52,8 @@ export async function enter({D,db,uid},name,code,restore=false){
     for(let i=0;i<6;i++){
       const t=await read('table');
       if(!t)throw Error('Sala não encontrada. Confira o código.');
-      if(t.version!==1)throw Error('Atualize a página para entrar nesta sala.');
+      if(t.version!==version&&t.version!==1)throw Error('Atualize a página para entrar nesta sala.');
+      roomVersion=t.version;
       me=seats.find(s=>t.players[s]?.uid===uid);
       if(me)break;
       if(restore)throw Error('Sua vaga não está mais disponível.');
@@ -70,7 +79,7 @@ export async function enter({D,db,uid},name,code,restore=false){
     drop(s){return D.remove(route('table/players/'+s))},
     close(){return D.remove(route())},
     start(deck){return D.update(route('table'),{deck,state:next('play',0)})},
-    order(t,v){return D.set(route('slips/'+t.deck.id+'/2/'+me),v)},
+    order(t,v){return D.set(route('slips/'+t.deck.id+'/'+t.state.n+'/'+me),v)},
     submit(t,v){
       return D.update(route(),{
         ['slips/'+t.deck.id+'/'+t.state.n+'/'+me]:v,

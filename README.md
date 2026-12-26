@@ -1,6 +1,6 @@
 # lepau · Giro!
 
-Jogo de perguntas em português para 2 a 6 pessoas, com treino individual. Funciona em HTML, CSS e JavaScript, sem instalação de pacotes. Cada partida tem nove desafios em seis modalidades. O máximo é de 600 pontos.
+Jogo de perguntas em português para 2 a 6 pessoas, com treino individual. Funciona em HTML, CSS e JavaScript, sem instalação de pacotes. Cada partida tem 12 desafios, dois seguidos de cada um dos seis temas. O máximo é de 900 pontos.
 
 ## Publicação no GitHub Pages
 
@@ -10,14 +10,23 @@ Após a publicação, acesse [opaulofelipe.github.io/lepau/](https://opaulofelip
 
 O arquivo principal usa módulos e arquivos JSON. Para testar a pasta no computador antes de publicar, abra o terminal dentro dela e execute `python3 -m http.server 8000 --bind 127.0.0.1`. Acesse [localhost na porta 8000](http://127.0.0.1:8000/). Para jogar direto de um arquivo, use a versão avulsa de treino distribuída separadamente.
 
-## Configuração online
+## Como ativar os 12 desafios nas salas online
+
+O treino individual já usa 12 desafios. Para atualizar o multiplayer, faça o procedimento uma vez.
+
+1. Abra as [regras do Realtime Database](https://console.firebase.google.com/project/cinemabattle-6ecc7/database/cinemabattle-6ecc7-default-rtdb/rules) e copie o conteúdo atual. Guarde uma cópia.
+2. Cole as regras na [ferramenta de atualização do Giro](https://opaulofelipe.github.io/lepau/firebase/Combinar-regras.html) e clique em **Preparar 12 desafios**. Ela reconhece a versão anterior do bloco `giro` e mantém os demais jogos. Se encontrar personalizações nesse bloco, interrompe a combinação para revisão.
+3. Confira o resultado, use **Copiar tudo**, cole no mesmo editor do Firebase e clique em **Publicar**.
+4. Recarregue o jogo e crie outra sala. O aviso **12 desafios · 2 por tema** confirma o novo formato. Salas criadas com a versão anterior mantêm nove desafios e 600 pontos, inclusive nas revanches.
+
+## Primeira configuração online
 
 O arquivo `js/firebase-config.js` já usa a configuração Web do seu jogo Linha do Tempo no projeto **cinemabattle-6ecc7**. O Giro salva as salas em `giro/CODIGO` no Realtime Database. Os demais jogos usam seus próprios caminhos. Não é necessário alterar as regras do Cloud Firestore.
 
 1. Em [Authentication → Método de login](https://console.firebase.google.com/project/cinemabattle-6ecc7/authentication/providers), confira se o provedor **Anônimo** está ativado.
 2. Em [Realtime Database → Regras](https://console.firebase.google.com/project/cinemabattle-6ecc7/database/cinemabattle-6ecc7-default-rtdb/rules), confirme o banco **cinemabattle-6ecc7-default-rtdb**. Se o link abrir a visão geral, [selecione a instância](https://console.firebase.google.com/project/cinemabattle-6ecc7/database) e depois a aba **Regras**. Guarde uma cópia das regras atuais antes de publicar.
 3. Se usa apenas as regras originais do Linha do Tempo, copie o conteúdo inteiro de `firebase/database.rules.json` que inclui os blocos `quando` e `giro`. O primeiro foi copiado do repositório do Linha do Tempo.
-4. Se já houver alterações ou outros jogos no Realtime Database, abra `firebase/Combinar-regras.html` no computador. Cole o JSON atual e use **Adicionar Giro**. Essa página funciona localmente. Confira os blocos listados e use **Copiar tudo**. Se preferir integrar manualmente, adicione apenas a propriedade `giro` dentro de `rules`, ao lado dos blocos existentes, com a vírgula necessária entre as propriedades.
+4. Se já houver alterações ou outros jogos no Realtime Database, abra `firebase/Combinar-regras.html` no computador. Cole o JSON atual e use **Preparar 12 desafios**. Essa página funciona localmente. Confira os blocos listados e use **Copiar tudo**. Se preferir integrar manualmente, adicione apenas a propriedade `giro` dentro de `rules`, ao lado dos blocos existentes, com a vírgula necessária entre as propriedades.
 5. Cole o resultado completo no editor do **Realtime Database**, confira e clique em **Publicar**. O envio dos arquivos ao GitHub, por si só, não modifica o banco.
 
 As permissões concedidas em um caminho superior do Realtime Database se estendem aos caminhos inferiores. Se a raiz permite leitura ou escrita geral, revise essas permissões antes de usar o jogo. A ferramenta de combinação avisa quando encontra uma regra geral que requer revisão. Não coloque senhas, contas de serviço ou chaves privadas nos arquivos do site.
@@ -30,9 +39,9 @@ Todos recebem os mesmos enunciados e as mesmas opções. Há três segundos de p
 
 | Desafio | Tempo por item | Pontuação |
 |---|---:|---|
-| Ano | 40 s | 100 para o mais próximo. Em empate pela menor diferença, 50 para cada um dos empatados. O cálculo considera a passagem de 1 a.C. para 1 d.C. sem ano zero. No treino, perca um ponto por ano de erro até chegar a zero. |
-| Lugar | 90 s | 100 até 300 km de distância. A pontuação decresce até zero a 3.000 km. Se ao menos dois responderem e todos zerarem, o mais próximo recebe 30 pontos, inclusive em empate. |
-| Ordem | 60 s | 20 por posição correta. Arraste pela alça ou use as setas. Ao terminar o tempo, vale a última ordem recebida pelo banco, mesmo sem confirmar. |
+| Ano × 2 | 40 s | 100 para o mais próximo. Em empate pela menor diferença, 50 para cada um dos empatados. O cálculo considera a passagem de 1 a.C. para 1 d.C. sem ano zero. No treino, perca um ponto por ano de erro até chegar a zero. |
+| Lugar × 2 | 90 s | 100 até 300 km de distância. A pontuação decresce até zero a 3.000 km. Se ao menos dois responderem e todos zerarem, o mais próximo recebe 30 pontos, inclusive em empate. |
+| Ordem × 2 | 60 s | 20 por posição correta. Arraste pela alça ou use as setas. Ao terminar o tempo, vale a última ordem recebida pelo banco para aquele desafio, mesmo sem confirmar. |
 | Biologia × 2 | 30 s | 50 por acerto. A resposta vem com uma explicação. |
 | Cinema × 2 | 45 s | Digite o título do filme ou escolha uma sugestão. Cada acerto vale 50 pontos. Após 15 s, aparece o ano. Após 30 s, aparece a direção. |
 | Música × 2 | 30 s | 50 por acerto. Identifique o intérprete da gravação pelo trecho escrito do refrão. |
@@ -66,7 +75,7 @@ No lobby, o anfitrião escolhe entre o conjunto de cinema em português e o cat�
 
 O campo de cinema pesquisa o catálogo inteiro pelo título do CSV e pelas traduções cadastradas. Toque em uma sugestão ou use as setas e Enter. Também vale digitar o título completo sem escolher uma sugestão. A correção ignora maiúsculas, acentos, espaços e pontuação. Para filmes homônimos, a sugestão inclui o ano da versão escolhida. Toque em **Confirmar** para enviar.
 
-As regras atuais do Firebase continuam válidas. O navegador compara o palpite com o título e envia apenas o resultado da rodada de cinema. Na revelação, cada pessoa vê o próprio palpite e se os demais acertaram, erraram ou deixaram de responder.
+O navegador compara o palpite com o título e envia apenas o resultado da rodada de cinema. Na revelação, cada pessoa vê o próprio palpite e se os demais acertaram, erraram ou deixaram de responder.
 
 O histórico de sorteios fica no navegador de quem cria a partida. Os desafios são sorteados sem reposição até esgotar cada banco. Cada catálogo de cinema tem seu próprio histórico. Com 64 itens e duas questões por partida, Biologia e Música rendem 32 partidas por ciclo. Se o armazenamento local for bloqueado, apagado ou trocado, o histórico pode recomeçar.
 

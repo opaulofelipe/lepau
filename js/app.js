@@ -1,4 +1,4 @@
-import {seats,kinds,topics,labels,times,lead,phaseKey,deadline,yearName,coords,kmText,valid,score,banks,movieBank,typedMovie,deal,unpack,roster} from './engine.js';
+import {seats,kinds,topics,labels,roundsFor,maxPoints,lead,phaseKey,deadline,yearName,coords,kmText,valid,score,banks,movieBank,typedMovie,deal,unpack,roster} from './engine.js';
 import {movieVote,bindMovieInput} from './movies.js';
 import {connect,state,validCode,newId} from './online.js';
 import {atlas,globe} from './globe.js';
@@ -51,6 +51,8 @@ function modal(title,body){
 dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});
 $('#help').innerHTML=icon('help')+'<span>Como jogar</span>';
 $('#help').onclick=()=>{
+  const v=session?.t?.version;
+  const format=v===1?'Esta sala usa a versão anterior.':'São dois desafios por tema.';
   const how=[
     'Digite o ano e escolha a era. O mais próximo ganha 100. Empatados em primeiro recebem 50 cada. No treino, cada ano de diferença tira 1 ponto.',
     'Gire o globo, amplie e toque no local. Até 300 km valem 100. A pontuação cai até zerar a 3.000 km. Se dois ou mais responderem e todos zerarem, o mais próximo ganha 30.',
@@ -59,7 +61,7 @@ $('#help').onclick=()=>{
     'Digite o título de cada filme ou escolha uma sugestão e confirme. Vale o nome em inglês ou a tradução disponível. O ano e a direção aparecem com o tempo. Cada acerto vale 50.',
     'Leia dois trechos de refrões e escolha o intérprete de cada gravação. Cada acerto vale 50.'
   ];
-  modal('Como jogar','<p>De 2 a 6 pessoas jogam ao mesmo tempo. São 9 desafios e até 600 pontos. Você também pode treinar sozinho.</p><div class="rules">'+topics.map((k,i)=>'<div>'+badge(k)+'<div><strong>'+labels[k]+'</strong><p>'+how[i]+'</p></div></div>').join('')+'</div><p>Toque em <b>Confirmar</b> para enviar. Fora da rodada de ordenação, respostas sem confirmação valem zero. Em caso de empate no total, a vitória é compartilhada.</p>'+button('dismiss','Entendi','primary','check'));
+  modal('Como jogar','<p>De 2 a 6 pessoas jogam ao mesmo tempo. '+format+' A partida tem '+roundsFor(v).length+' desafios e vale até '+maxPoints(v)+' pontos. Você também pode treinar sozinho.</p><div class="rules">'+topics.map((k,i)=>'<div>'+badge(k)+'<div><strong>'+labels[k]+'</strong><p>'+how[i]+'</p></div></div>').join('')+'</div><p>Toque em <b>Confirmar</b> para enviar. Fora das rodadas de ordenação, respostas sem confirmação valem zero. Em caso de empate no total, a vitória é compartilhada.</p>'+button('dismiss','Entendi','primary','check'));
 };
 $('#leave').innerHTML=icon('leave');
 $('#leave').onclick=()=>{
@@ -93,7 +95,7 @@ function home(code=''){
   const last=load('room');
   const resume=last&&validCode(last.code)&&(!code||code===last.code);
   page('<section class="splash">'+
-    '<div class="hero">'+wheel()+'<div class="intro-meta">6 temas <i></i> 9 desafios <i></i> Até 6 jogadores</div></div>'+
+    '<div class="hero">'+wheel()+'<div class="intro-meta">6 temas <i></i> '+kinds.length+' desafios <i></i> Até 6 jogadores</div></div>'+
     '<div class="entrance"><div class="paper door"><h1>'+(code?'Entre na sala':'Bora jogar?')+'</h1>'+
     (resume?button('resume','Voltar à sala '+last.code,'lime','refresh'):'')+
     '<label for="name">Seu nome</label><div class="field">'+icon('user')+'<input id="name" maxlength="20" autocomplete="nickname" placeholder="Como te chamam?" value="'+esc(load('name',''))+'"></div>'+
@@ -138,7 +140,7 @@ async function enterRoom(action){
   else movieBank().catch(()=>{});
   s.clock=setInterval(tick,200);
   if(solo)syncTable(s,{players:{a:{name,uid:'local'}},state:state('lobby',0,Date.now())});
-  else s.off=net.watch(t=>syncTable(s,t),v=>{if(s===session){s.online=v;network();updateControls();tick();if(v&&s.t?.state.phase==='play'&&s.t.state.n===2)queueOrder(s)}},ms=>{s.offset=ms},e=>{if(s===session){endSession();showError(e)}});
+  else s.off=net.watch(t=>syncTable(s,t),v=>{if(s===session){s.online=v;network();updateControls();tick();if(v&&s.t?.state.phase==='play'&&s.cards[s.t.state.n]?.kind==='ordem')queueOrder(s)}},ms=>{s.offset=ms},e=>{if(s===session){endSession();showError(e)}});
 }
 const now=s=>Date.now()+s.offset;
 function inviteURL(s){
@@ -157,11 +159,14 @@ function lobby(s){
   const ids=roster(s.t),host=s.me==='a';
   const options=host?'<label class="select-line"><span>Cinema</span><select id="catalog" aria-label="Catálogo de cinema"><option value="pt">Pistas em português</option><option value="full" '+(load('full',false)?'selected':'')+'>Catálogo completo · inclui inglês</option></select></label>':'';
   const players=ids.map(id=>'<li>'+avatar(s,id)+'<strong>'+esc(s.t.players[id].name)+(id===s.me?'<small>Você</small>':'')+'</strong>'+(id==='a'?'<span class="crown" title="Anfitrião">'+icon('crown')+'</span>':host?'<button class="tool" data-do="drop" data-id="'+id+'" aria-label="Remover '+esc(s.t.players[id].name)+'">'+icon('close',16)+'</button>':'')+'</li>').join('');
-  const list=topics.map((k,i)=>'<li>'+badge(k,21)+'<span>'+labels[k]+'</span><small>'+(i<3?'1 desafio':'2 desafios')+'</small></li>').join('');
+  const list=topics.map(k=>'<li>'+badge(k,21)+'<span>'+labels[k]+'</span><small>2 desafios</small></li>').join('');
+  const info=s.t.version===1?'Esta sala usa a versão anterior, com 9 desafios.'+
+    (host?' Para jogar 12, <a href="firebase/Combinar-regras.html" target="_blank" rel="noopener">atualize as regras do Giro</a> e crie outra sala.':''):
+    '12 desafios · 2 por tema';
   page('<section class="box lobby"><div class="paper">'+
     (s.solo?'<p class="kicker">Modo individual</p><h1>Treino</h1><ul class="lineup">'+list+'</ul>':
     '<div class="room-title"><div><div class="kicker">Código da sala</div><h1 class="code">'+s.net.code+'</h1></div>'+button('copy','Convidar','small light','copy')+'</div>'+
-    '<div class="list-title">Jogadores <b>'+ids.length+'/6</b></div><ul class="players">'+players+'</ul>')+
+    '<div class="list-title">Jogadores <b>'+ids.length+'/6</b></div><ul class="players">'+players+'</ul><p class="hint room-info">'+info+'</p>')+
     options+
     (host?button('start',s.solo?'Começar treino':ids.length<2?'Aguardando alguém…':'Iniciar partida','primary','arrow',!s.solo&&ids.length<2?'disabled':''):'<p class="hint">O anfitrião vai iniciar a partida.</p>')+'</div></section>','',false);
   if($('#catalog'))$('#catalog').onchange=e=>save('full',e.target.value==='full');
@@ -171,7 +176,7 @@ async function start(s){
   if(s.me!=='a'||s.t.state.phase!=='lobby'||(!s.solo&&(!s.online||roster(s.t).length<2)))return;
   const db=await dataBanks();
   if(session!==s||s.t.state.phase!=='lobby')return;
-  const {cards,used}=deal(db,load('used',{}),load('full',false));
+  const {cards,used}=deal(db,load('used',{}),load('full',false),s.t.version);
   const deck={id:newId(),pack:JSON.stringify(cards)};
   if(s.solo){s.slips={};syncTable(s,{...s.t,deck,state:state('play',0,Date.now())})}
   else await s.net.start(deck);
@@ -189,7 +194,7 @@ function syncTable(s,t){
     lobby(s);return;
   }
   if(s.packId!==t.deck?.id){
-    try{s.cards=unpack(t.deck)}catch(e){endSession(e.message);return}
+    try{s.cards=unpack(t.deck,t.version)}catch(e){endSession(e.message);return}
     s.packId=t.deck.id;s.history.clear();
   }
   const k=phaseKey(t);
@@ -232,9 +237,9 @@ async function results(s,run,last,phase){
     showError(e);
   }
 }
-function totals(s,through=8){
+function totals(s){
   const sums=Object.fromEntries(roster(s.t).map(id=>[id,0]));
-  for(const [n,rows] of s.history)if(n<=through)for(const row of rows)sums[row.id]+=row.points;
+  for(const rows of s.history.values())for(const row of rows)sums[row.id]+=row.points;
   return sums;
 }
 const sorted=(s,sums)=>roster(s.t).sort((a,b)=>sums[b]-sums[a]);
@@ -267,7 +272,7 @@ function currentGuess(s){
 }
 function saveDraft(s){
   save('draft.'+s.me,s.draft);updateControls();
-  if(s.t.state.n===2)queueOrder(s);
+  if(s.cards[s.t.state.n].kind==='ordem')queueOrder(s);
 }
 // Durante a ordenação, somente o autor pode atualizar a própria sequência.
 // Ao confirmar, a mesma escrita bloqueia a sequência e registra que o jogador terminou.
@@ -275,7 +280,7 @@ function queueOrder(s){
   clearTimeout(s.orderTimer);
   const t=s.t,key=s.roundKey,order=s.draft.order;
   if(!order||!valid('ordem',order)||!s.started||s.inFlight||submitted(s)||!s.online)return;
-  if(s.solo){s.slips[2]={a:order};return}
+  if(s.solo){s.slips[t.state.n]={a:order};return}
   s.orderTimer=setTimeout(async()=>{
     if(s!==session||key!==s.roundKey||s.t.state.phase!=='play'||s.inFlight||submitted(s)||!s.online||now(s)>=deadline(t.state))return;
     try{await s.net.order(t,order)}
@@ -314,7 +319,7 @@ function tick(){
   const state=s.t.state,{phase,n}=state,ms=now(s);
   if(phase==='reveal'){
     if(s.me!=='a'&&$('#nextWait')&&ms-state.since>=20000){
-      $('#nextWait').outerHTML=nextButton(n);
+      $('#nextWait').outerHTML=nextButton(s);
     }
     return;
   }
@@ -329,7 +334,7 @@ function tick(){
     $('#go')?.remove();
     if($('#board'))$('#board').hidden=false;
     if(!submitted(s)&&left>0)tone([620,850]);
-    if(n===2&&s.draft.order)queueOrder(s);
+    if(s.cards[n].kind==='ordem'&&s.draft.order)queueOrder(s);
     updateControls();
   }
   if($('#timer')&&s.lastSecond!==sec){
@@ -341,7 +346,7 @@ function tick(){
     if($('#movieDir'))$('#movieDir').hidden=sec>15;
     if(sec===0)updateControls();
   }
-  if($('#progress'))$('#progress').style.transform='scaleX('+Math.max(0,Math.min(1,left/(times[n]*1000)))+')';
+  if($('#progress'))$('#progress').style.transform='scaleX('+Math.max(0,Math.min(1,left/(state.ttl-lead)))+')';
   const everyone=roster(s.t).every(id=>submitted(s,id));
   if(left<=0||everyone){
     if(!s.allSince)s.allSince=Date.now();
@@ -431,9 +436,10 @@ function challenge(s,c){
 function play(s){
   const n=s.t.state.n,c=s.cards[n],k=c.kind,m=topics.indexOf(k);
   s.started=false;s.lastSecond=-1;
-  const subtitle=n>=3?' · '+(n%2?1:2)+'/2':'';
+  const count=s.cards.filter(x=>x.kind===k).length;
+  const subtitle=count>1?' · '+(n-s.cards.findIndex(x=>x.kind===k)+1)+'/'+count:'';
   page('<section class="board" style="--tone:'+colors[m]+'">'+
-    '<div class="top-status"><span class="kicker">Desafio '+(n+1)+' de 9</span><div class="track">'+kinds.map((x,i)=>'<i class="'+(i===n?'on':i<n?'past':'')+'" style="--c:'+colors[topics.indexOf(x)]+'"></i>').join('')+'</div><b id="score">'+totals(s)[s.me]+' pts</b></div>'+
+    '<div class="top-status"><span class="kicker">Desafio '+(n+1)+' de '+s.cards.length+'</span><div class="track">'+s.cards.map(({kind:x},i)=>'<i class="'+(i===n?'on':i<n?'past':'')+'" style="--c:'+colors[topics.indexOf(x)]+'"></i>').join('')+'</div><b id="score">'+totals(s)[s.me]+' pts</b></div>'+
     '<div id="go"><div class="count-art">'+badge(k,55)+'</div><h1>'+labels[k]+subtitle+'</h1><span id="count" role="status">3</span></div>'+
     '<div id="board" class="paper task '+k+'" hidden><div class="task-head">'+badge(k)+'<strong>'+labels[k]+subtitle+'</strong><div id="clock">'+icon('timer',18)+'<span id="timer">—</span></div></div>'+
     '<div class="timebar"><i id="progress"></i></div><div id="controls">'+challenge(s,c)+'</div>'+
@@ -474,7 +480,7 @@ function solution(c){
   if(c.kind==='musica')return '<h1>'+right+'</h1><h3>'+esc(c.musica)+'</h3><p>“'+esc(c.trecho)+'”</p>';
   return '<h1>'+right+'</h1><p>'+esc(c.explicacao)+'</p>';
 }
-function nextButton(n){return button('next',n===8?'Ver resultado final':'Próximo desafio','ink')}
+function nextButton(s){return button('next',s.t.state.n===s.cards.length-1?'Ver resultado final':'Próximo desafio','ink')}
 function reveal(s){
   const n=s.t.state.n,c=s.cards[n],rows=s.history.get(n),mine=rows.find(r=>r.id===s.me),sums=totals(s);
   const lines=sorted(s,sums).map(id=>{
@@ -488,10 +494,10 @@ function reveal(s){
   }).join('');
   const title=c.kind==='ordem'?'Ordem correta':c.kind==='ano'?'Ano de referência':c.kind==='lugar'?'Local correto':'Resposta correta';
   page('<section class="board result" style="--tone:'+colors[topics.indexOf(c.kind)]+'">'+
-    '<div class="top-status"><span class="kicker">Desafio '+(n+1)+' de 9</span><b class="earned">+'+mine.points+' pts</b></div>'+
+    '<div class="top-status"><span class="kicker">Desafio '+(n+1)+' de '+s.cards.length+'</span><b class="earned">+'+mine.points+' pts</b></div>'+
     '<div class="paper"><div class="answer-header">'+badge(c.kind)+'<span class="kicker">'+title+'</span></div>'+
     solution(c)+'<div class="score-heading"><strong>'+(s.solo?'Seu palpite':'Classificação')+'</strong><small>Agora</small><small>Total</small></div><ol class="scores">'+lines+'</ol>'+
-    (s.me==='a'?nextButton(n):'<p class="hint" id="nextWait">Aguardando o anfitrião…</p>')+'</div></section>');
+    (s.me==='a'?nextButton(s):'<p class="hint" id="nextWait">Aguardando o anfitrião…</p>')+'</div></section>');
   if($('#poster')){$('#poster').onerror=e=>e.target.remove();if($('#poster').complete&&!$('#poster').naturalWidth)$('#poster').remove()}
   if(c.kind==='lugar')world=globe($('.mapbox'),{center:c,markers:[c,...rows.filter(r=>r.loc).map(r=>({...r.loc,color:color(r.id)}))]});
   tone(mine.points>0?[494,622,740]:[294,247]);
@@ -504,7 +510,7 @@ function final(s){
   const ranks=ids.map(id=>{
     const place=ids.findIndex(v=>sums[v]===sums[id])+1;
     const detail=topics.map(k=>{
-      const total=kinds.reduce((v,type,i)=>v+(type===k?s.history.get(i).find(r=>r.id===id).points:0),0);
+      const total=s.cards.reduce((v,card,i)=>v+(card.kind===k?s.history.get(i).find(r=>r.id===id).points:0),0);
       return '<span title="'+labels[k]+'">'+badge(k,17)+'<small>'+total+'</small></span>';
     }).join('');
     return '<div class="rank '+(place===1?'first':'')+'"><div><b>'+place+'º</b>'+chip(id)+'<strong>'+esc(s.t.players[id].name)+'</strong><b>'+sums[id]+' pts</b></div><div class="breakdown">'+detail+'</div></div>';
@@ -551,7 +557,7 @@ async function action(a,b,s){
     case 'next':{
       const {phase,n}=s.t.state;
       if(phase!=='reveal'||!s.online)return;
-      return advance(s,n===8?'end':'play',Math.min(n+1,8));
+      return n===s.cards.length-1?advance(s,'end',n):advance(s,'play',n+1);
     }
     case 'again':
       if(s.solo){syncTable(s,{players:s.t.players,state:state('lobby',0,Date.now())});return start(s)}

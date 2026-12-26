@@ -52,16 +52,18 @@ test('os dois desafios de cinema aceitam o formato das salas atuais',()=>{
     const pack=JSON.stringify(cards);
     assert.ok(pack.length<=32000);
     const round=unpack({pack});
-    assert.notEqual(round[5].id,round[6].id);
-    for(const card of round.slice(5,7)){
+    const movies=round.filter(c=>c.kind==='filme');
+    assert.equal(movies.length,2);
+    assert.notEqual(movies[0].id,movies[1].id);
+    for(const card of movies){
       assert.ok(typedMovie(card));
       assert.ok(full||card.pt);
       const slips={a:movieVote(card,card.original),b:movieVote(card,'palpite incorreto')};
       assert.ok(Object.values(slips).every(v=>valid('filme',v)&&/^[0-3]$/.test(v)));
       assert.deepEqual(score(card,['a','b','c'],slips).map(x=>x.points),[50,0,0]);
     }
-    for(const n of [3,4,7,8])assert.equal(round[n].options.length,4);
-    const old={...round[5],options:['A','B','C','D'],correct:3};
+    for(const c of round.filter(c=>['bio','musica'].includes(c.kind)))assert.equal(c.options.length,4);
+    const old={...movies[0],options:['A','B','C','D'],correct:3};
     assert.equal(score(old,['a'],{a:'3'})[0].points,50);
   }
 });

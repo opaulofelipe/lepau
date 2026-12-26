@@ -1,12 +1,19 @@
 // Giro! • Regras compartilhadas pelo treino e pela sala.
 export const seats = ['a','b','c','d','e','f'];
-export const kinds = ['ano','lugar','ordem','bio','bio','filme','filme','musica','musica'];
-export const times = [40,90,60,30,30,45,45,30,30];
 export const labels = {ano:'Em que ano?',lugar:'Onde fica?',ordem:'Acerte a ordem',bio:'Biologia',filme:'Qual é o filme?',musica:'Quem canta?'};
-export const topics = [...new Set(kinds)];
+export const topics = Object.keys(labels);
+export const version = 2;
+export const kinds = topics.flatMap(k=>[k,k]);
+const durations = {ano:40,lugar:90,ordem:60,bio:30,filme:45,musica:30};
+export const times = kinds.map(k=>durations[k]);
+// As salas anteriores e as regras antigas usam um único desafio nos três primeiros temas.
+const legacy = ['ano','lugar','ordem','bio','bio','filme','filme','musica','musica'];
+export const roundsFor = v=>v===1?legacy:kinds;
+export const secondsFor = (n,v)=>v===1?durations[legacy[n]]:times[n];
+export const maxPoints = v=>roundsFor(v).reduce((sum,k)=>sum+(['ano','lugar','ordem'].includes(k)?100:50),0);
 export const lead = 3000;
 export const phaseKey = t => t.deck.id+'-'+t.state.n;
-export const deadline = s => s.since + lead + times[s.n]*1000;
+export const deadline = s => s.since + (s.ttl??lead+times[s.n]*1000);
 export const roster = t => seats.filter(s=>t.players[s]);
 export function shuffle(a){
   const b=Array.from(a);
@@ -172,11 +179,11 @@ export async function banks(){
   return Object.fromEntries(pairs);
 }
 // O anfitrião embaralha uma vez. Cada jogador recebe os mesmos itens nas mesmas posições.
-export function deal(db,history={},full=false){
+export function deal(db,history={},full=false,v=version){
   const used={...history},cards=[];
   const films=full?db.filme:db.filme.filter(x=>x.pt);
   for(const k of topics){
-    const count=kinds.filter(t=>t===k).length;
+    const count=roundsFor(v).filter(t=>t===k).length;
     const list=k==='filme'&&films.length>=count?films:db[k];
     if(list.length<count)throw Error('Poucos itens em '+labels[k]);
     const key=k==='filme'&&full?'filmeEN':k;
@@ -202,11 +209,11 @@ export function deal(db,history={},full=false){
   }
   return {cards,used};
 }
-export function unpack(deck){
-  const cards=JSON.parse(deck.pack);
-  if(!Array.isArray(cards)||cards.length!==9||cards.some((c,i)=>c?.kind!==kinds[i]||
+export function unpack(deck,v=version){
+  const cards=JSON.parse(deck.pack),expected=roundsFor(v);
+  if(!Array.isArray(cards)||cards.length!==expected.length||cards.some((c,i)=>c?.kind!==expected[i]||
     (c.kind==='filme'&&![c.original,c.title,c.year,c.clue].every(textOK))||
-    (i>=3&&!typedMovie(c)&&(!Array.isArray(c.options)||c.options.length!==4||!c.options.every(textOK)||!Number.isInteger(c.correct)||c.correct<0||c.correct>3))||
-    (i===2&&(!valid('ordem',c.start)||c.items?.length!==5))))throw Error('Partida inválida. Volte ao início e crie outra sala.');
+    (['bio','filme','musica'].includes(c.kind)&&!typedMovie(c)&&(!Array.isArray(c.options)||c.options.length!==4||!c.options.every(textOK)||!Number.isInteger(c.correct)||c.correct<0||c.correct>3))||
+    (c.kind==='ordem'&&(!valid('ordem',c.start)||c.items?.length!==5))))throw Error('Partida inválida. Volte ao início e crie outra sala.');
   return cards;
 }
